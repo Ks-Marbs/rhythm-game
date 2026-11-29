@@ -15,6 +15,38 @@ func w():
 		$Camera2D/VideoStreamPlayer.set_stream_position(Global.plays)
 		$Camera2D/VideoStreamPlayer.set_paused(false)
 func _ready():
+	$Sprite2D/s.start_size = 9.0
+	$Sprite2D/s.end_size = 160.0
+	$Sprite2D/s.length = 175.0
+	$Sprite2D/s.bar_size = 25.0
+	$Sprite2D/f.start_size = 9.0
+	$Sprite2D/f.end_size = 160.0
+	$Sprite2D/f.length = 175.0
+	$Sprite2D/f.bar_size = 25.0
+	$Sprite2D/n.start_size = 9.0
+	$Sprite2D/n.end_size = 160.0
+	$Sprite2D/n.length = 175.0
+	$Sprite2D/n.bar_size = 25.0
+	$Sprite2D/k.start_size = 9.0
+	$Sprite2D/k.end_size = 160.0
+	$Sprite2D/k.length = 175.0
+	$Sprite2D/k.bar_size = 25.0
+	$Sprite2D/d.start_size = 9.0
+	$Sprite2D/d.end_size = 160.0
+	$Sprite2D/d.length = 175.0
+	$Sprite2D/d.bar_size = 25.0
+	$Sprite2D/v.start_size = 9.0
+	$Sprite2D/v.end_size = 160.0
+	$Sprite2D/v.length = 175.0
+	$Sprite2D/v.bar_size = 25.0
+	$Sprite2D/j.start_size = 9.0
+	$Sprite2D/j.end_size = 160.0
+	$Sprite2D/j.length = 175.0
+	$Sprite2D/j.bar_size = 25.0
+	$Sprite2D/l.start_size = 9.0
+	$Sprite2D/l.end_size = 160.0
+	$Sprite2D/l.length = 175.0
+	$Sprite2D/l.bar_size = 25.0
 	load_()
 
 func load_():

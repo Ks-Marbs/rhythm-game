@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://x3tlmph1ixql"]
 
-[ext_resource type="Texture2D" uid="uid://c4xs2ow0xp1ou" path="res://images/web.png" id="1_3rlxx"]
 [ext_resource type="Script" uid="uid://b38ir2sodpgvk" path="res://lvl.gd" id="1_4iw1c"]
 [ext_resource type="Shader" uid="uid://cxlyuaexm4s6x" path="res://lvl.gdshader" id="1_dqmf8"]
 [ext_resource type="AudioStream" uid="uid://1hh5cahsec4p" path="res://web/levels/hit.mp3" id="3_2e6f6"]
@@ -249,7 +248,7 @@ script = ExtResource("1_4iw1c")
 z_index = 2
 z_as_relative = false
 use_parent_material = true
-texture = ExtResource("1_3rlxx")
+texture = ExtResource("8_xfunc")
 
 [node name="hit" type="AudioStreamPlayer" parent="Sprite2D" unique_id=949501898]
 stream = ExtResource("3_2e6f6")
@@ -293,11 +292,21 @@ modulate = Color(0.03999996, 1.031006, 1.8247963, 1)
 position = Vector2(-13.886135, 0.5805788)
 rotation = 4.712389
 
-[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=1288790580]
-z_index = -99
-z_as_relative = false
-use_parent_material = true
-texture = ExtResource("8_xfunc")
+[node name="ColorRect" type="ColorRect" parent="Sprite2D" unique_id=1128779434]
+offset_left = 161.18903
+offset_top = -163.39139
+offset_right = 166.18903
+offset_bottom = 294.6086
+rotation = 0.7853982
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Sprite2D" unique_id=1345908317]
+offset_left = -163.29356
+offset_top = -160.1623
+offset_right = -158.29356
+offset_bottom = 297.8377
+rotation = -0.7853982
+color = Color(0, 0, 0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=652629021]
 z_index = 2
@@ -316,10 +325,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -84.081055
-offset_top = -95.13719
-offset_right = 635.91895
-offset_bottom = 624.8628
+offset_left = -65.310196
+offset_top = -79.9043
+offset_right = 654.6898
+offset_bottom = 640.0957
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.25, 0.25)
@@ -432,13 +441,6 @@ offset_right = 421.93954
 offset_bottom = 375.4826
 mouse_filter = 2
 color = Color(1, 1, 1, 0.93333334)
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=861443334]
-offset_left = -10.590614
-offset_top = -10.8427725
-offset_right = 12.388233
-offset_bottom = 12.37395
-color = Color(0, 0, 0, 1)
 
 [connection signal="bap" from="." to="Camera2D/fb" method="_on_node_2d_bap"]
 [connection signal="bap" from="." to="Camera2D/vb" method="_on_node_2d_bap"]
