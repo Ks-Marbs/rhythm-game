@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 			a = (Global.ke[3] - 33)*100
 
 
-	if Input.is_action_pressed(str(self.name)[0]):
+	if Input.is_action_pressed(str(self.name)[0]+Global.lt):
 		region_rect = Rect2(a,100,100,100)
 	else:
 		region_rect = Rect2(a,0,100,100)

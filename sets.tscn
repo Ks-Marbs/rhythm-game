@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3nolq6a2e0as" path="res://sets.gd" id="1_ghifh"]
 [ext_resource type="Theme" uid="uid://b5dxjrg5nt1f4" path="res://something.tres" id="2_56s4n"]
-[ext_resource type="Texture2D" uid="uid://cil3uboyw7d3m" path="res://images/buttons.png" id="3_ghifh"]
+[ext_resource type="Texture2D" uid="uid://nmmymijxc78k" path="res://images/buttons.png" id="3_ghifh"]
 [ext_resource type="Script" uid="uid://yrkc1wykoat2" path="res://b.gd" id="4_lxf7m"]
 [ext_resource type="Script" uid="uid://7h0at08yuetk" path="res://pause.gd" id="5_lxf7m"]
 

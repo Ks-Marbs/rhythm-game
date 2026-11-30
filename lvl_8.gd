@@ -119,8 +119,8 @@ func _process(delta: float) -> void:
 	$Sprite2D/j.modulate = Global.jc8
 	$Sprite2D/k.modulate = Global.kc8
 	$Sprite2D/l.modulate = Global.lc8
-	$Camera2D/Glitch.modulate.a = Global.glitch
-	$Camera2D/Negate.modulate.a = Global.negate
+	$Camera2D/Glitch.color.a = Global.glitch
+	$Camera2D/Negate.color.a = Global.negate
 	$Camera2D/Graey.color.a = Global.graey 
 	$Camera2D/sb.self_modulate = Global.sc8
 	$Camera2D/db.self_modulate = Global.dc8
@@ -133,52 +133,52 @@ func _process(delta: float) -> void:
 
 	if Input.is_action_pressed("s8"):
 		Global.sco8  = Color.from_hsv(0.0,Global.sat*0.3, 0.993, 1.0)
-		$Sprite2D/s.self_modulate = Global.sco8 
+		$Sprite2D/s.get_child(0).self_modulate = Global.sco8 
 	else:
 		Global.sco8  = Color.from_hsv(0.0, Global.sat, 0.488, 1.0)
-		$Sprite2D/s.self_modulate = Global.sco8 
+		$Sprite2D/s.get_child(0).self_modulate = Global.sco8 
 	if Input.is_action_pressed("d8"):
 		Global.dco8  = Color.from_hsv(0.083,Global.sat*0.3, 0.993, 1.0)
-		$Sprite2D/d.self_modulate = Global.dco8 
+		$Sprite2D/d.get_child(0).self_modulate = Global.dco8 
 	else:
 		Global.dco8  = Color.from_hsv(0.083, Global.sat, 0.488, 1.0)
-		$Sprite2D/d.self_modulate = Global.dco8 
+		$Sprite2D/d.get_child(0).self_modulate = Global.dco8 
 	if Input.is_action_pressed("f8"):
 		Global.fco8  = Color.from_hsv(0.117,Global.sat*0.3, 0.993, 1.0)
-		$Sprite2D/f.self_modulate = Global.fco8 
+		$Sprite2D/f.get_child(0).self_modulate = Global.fco8 
 	else:
 		Global.fco8  = Color.from_hsv(0.117, Global.sat, 0.488, 1.0)
-		$Sprite2D/f.self_modulate = Global.fco8 
+		$Sprite2D/f.get_child(0).self_modulate = Global.fco8 
 	if Input.is_action_pressed("v8"):
 		Global.vco8  = Color.from_hsv(0.455, Global.sat*0.3, 0.993, 1.0)
-		$Sprite2D/v.self_modulate = Global.vco8 
+		$Sprite2D/v.get_child(0).self_modulate = Global.vco8 
 	else:
 		Global.vco8  = Color.from_hsv(0.455, Global.sat, 0.54, 1.0)
-		$Sprite2D/v.self_modulate = Global.vco8 
+		$Sprite2D/v.get_child(0).self_modulate = Global.vco8 
 	if Input.is_action_pressed("n8"):
 		Global.nco8  = Color.from_hsv(0.5, Global.sat*0.3, 0.993, 1.0)
-		$Sprite2D/n.self_modulate = Global.nco8 
+		$Sprite2D/n.get_child(0).self_modulate = Global.nco8 
 	else:
 		Global.nco8  = Color.from_hsv(0.5, Global.sat, 0.354, 1.0)
-		$Sprite2D/n.self_modulate = Global.nco8 
+		$Sprite2D/n.get_child(0).self_modulate = Global.nco8 
 	if Input.is_action_pressed("j8"):
 		Global.jco8  = Color.from_hsv(0.575, Global.sat*0.3, 0.993, 1.0)
-		$Sprite2D/j.self_modulate = Global.jco8 
+		$Sprite2D/j.get_child(0).self_modulate = Global.jco8 
 	else:
 		Global.jco8  = Color.from_hsv(0.575, Global.sat, 0.49, 1.0)
-		$Sprite2D/j.self_modulate = Global.jco8 
+		$Sprite2D/j.get_child(0).self_modulate = Global.jco8 
 	if Input.is_action_pressed("k8"):
 		Global.kco8  = Color.from_hsv(0.792,Global.sat*0.3, 0.993, 1.0)
-		$Sprite2D/k.self_modulate = Global.kco8 
+		$Sprite2D/k.get_child(0).self_modulate = Global.kco8 
 	else:
 		Global.kco8  = Color.from_hsv(0.792, Global.sat, 0.488, 1.0)
-		$Sprite2D/k.self_modulate = Global.kco8 
+		$Sprite2D/k.get_child(0).self_modulate = Global.kco8 
 	if Input.is_action_pressed("l8"):
 		Global.lco8  = Color.from_hsv(0.833,Global.sat*0.3, 0.993, 1.0)
-		$Sprite2D/l.self_modulate = Global.lco8 
+		$Sprite2D/l.get_child(0).self_modulate = Global.lco8 
 	else:
 		Global.lco8  = Color.from_hsv(0.833, Global.sat, 0.488, 1.0)
-		$Sprite2D/l.self_modulate = Global.lco8 
+		$Sprite2D/l.get_child(0).self_modulate = Global.lco8 
 
 
 	if Input.is_action_just_pressed("p"):

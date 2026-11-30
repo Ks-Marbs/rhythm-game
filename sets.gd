@@ -25,6 +25,24 @@ func _process(delta: float) -> void:
 		Global.vcolo.s = Global.sat
 		Global.ncolo.s = Global.sat
 		Global.jcolo.s = Global.sat
+		
+		Global.sco8.s = Global.sat
+		Global.dco8.s = Global.sat
+		Global.fco8.s = Global.sat
+		Global.vco8.s = Global.sat
+		Global.nco8.s = Global.sat
+		Global.jco8.s = Global.sat
+		Global.kco8.s = Global.sat
+		Global.lco8.s = Global.sat
+		Global.sc8.s = Global.sat
+		Global.dc8.s = Global.sat
+		Global.fc8.s = Global.sat
+		Global.vc8.s = Global.sat
+		Global.nc8.s = Global.sat
+		Global.jc8.s = Global.sat
+		Global.kc8.s = Global.sat
+		Global.lc8.s = Global.sat
+
 	Global.vol=$HSlider.value
 	Global.hvol = $HSlider2.value 
 	Global.op = $HSlider3.value

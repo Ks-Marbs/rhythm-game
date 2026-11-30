@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dko20hv2vhj66"]
+
+[ext_resource type="Script" uid="uid://bjo5hsck670dc" path="res://circlane.gd" id="1_lyt24"]
+
+[node name="fane" type="Node2D" unique_id=1060878523]
+script = ExtResource("1_lyt24")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1184489844]
+enabled = false

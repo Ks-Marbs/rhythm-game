@@ -1,20 +1,23 @@
-[gd_scene format=3 uid="uid://dflhngq2dg10s"]
+[gd_scene format=3 uid="uid://dtjvvnw8vyyet"]
 
-[ext_resource type="Script" uid="uid://b38ir2sodpgvk" path="res://lvl.gd" id="1_ux455"]
-[ext_resource type="Texture2D" uid="uid://c4xs2ow0xp1ou" path="res://web/images/web.png" id="2_rf6tv"]
-[ext_resource type="AudioStream" uid="uid://d35a5xc7u5vpb" path="res://web/levels/hit.mp3" id="3_le08w"]
-[ext_resource type="Texture2D" uid="uid://ujmhwsbgjqu3" path="res://web/images/p0.png" id="4_ft807"]
-[ext_resource type="Script" uid="uid://dyovptx2dogol" path="res://f.gd" id="5_ana2u"]
-[ext_resource type="Texture2D" uid="uid://j20fgxpq36d2" path="res://web/images/s.png" id="6_wm374"]
-[ext_resource type="Script" uid="uid://cna1fqsc3tjmw" path="res://w.gd" id="7_l2423"]
-[ext_resource type="Theme" uid="uid://b5dxjrg5nt1f4" path="res://something.tres" id="8_p7g2u"]
-[ext_resource type="Texture2D" uid="uid://cil3uboyw7d3m" path="res://web/images/buttons.png" id="9_plihj"]
-[ext_resource type="Script" uid="uid://yrkc1wykoat2" path="res://b.gd" id="10_niugw"]
-[ext_resource type="PackedScene" uid="uid://wqqso1shw5fo" path="res://bap.tscn" id="11_6ivlg"]
-[ext_resource type="PackedScene" uid="uid://bjkebmxfml0yf" path="res://sets.tscn" id="12_awrrf"]
-[ext_resource type="PackedScene" uid="uid://dxh36vqvlk2ma" path="res://finish.tscn" id="13_c7ys4"]
-[ext_resource type="Shader" uid="uid://dbblp1s7yuuf4" path="res://negate.gdshader" id="14_1w6c6"]
-[ext_resource type="Shader" uid="uid://cxlyuaexm4s6x" path="res://lvl.gdshader" id="15_n147r"]
+[ext_resource type="Script" uid="uid://dbfbng5etu4d8" path="res://lvl_4.gd" id="1_ty08h"]
+[ext_resource type="Texture2D" uid="uid://bt256evkcbpnv" path="res://images/web0.png" id="2_mxwn5"]
+[ext_resource type="AudioStream" uid="uid://1hh5cahsec4p" path="res://web/levels/hit.mp3" id="3_2ngh5"]
+[ext_resource type="Texture2D" uid="uid://dkaetx2v5orpg" path="res://images/s.png" id="4_nlti7"]
+[ext_resource type="Script" uid="uid://cna1fqsc3tjmw" path="res://w.gd" id="5_i4h3l"]
+[ext_resource type="Texture2D" uid="uid://ujmhwsbgjqu3" path="res://images/p0.png" id="6_86msa"]
+[ext_resource type="PackedScene" uid="uid://bghvlufmi1y4j" path="res://lane.tscn" id="7_nu412"]
+[ext_resource type="VideoStream" uid="uid://dbtylacc40cq4" path="res://web/levels/Bap.ogv" id="8_ijfon"]
+[ext_resource type="Theme" uid="uid://b5dxjrg5nt1f4" path="res://something.tres" id="9_dl8kq"]
+[ext_resource type="Texture2D" uid="uid://nmmymijxc78k" path="res://images/buttons.png" id="10_anftk"]
+[ext_resource type="Script" uid="uid://yrkc1wykoat2" path="res://b.gd" id="11_1w5b6"]
+[ext_resource type="PackedScene" uid="uid://wqqso1shw5fo" path="res://bap.tscn" id="12_qhefk"]
+[ext_resource type="Script" uid="uid://7h0at08yuetk" path="res://pause.gd" id="13_kwglc"]
+[ext_resource type="PackedScene" uid="uid://bjkebmxfml0yf" path="res://sets.tscn" id="14_pvon0"]
+[ext_resource type="PackedScene" uid="uid://dxh36vqvlk2ma" path="res://finish.tscn" id="15_l35rb"]
+[ext_resource type="Shader" uid="uid://dbblp1s7yuuf4" path="res://negate.gdshader" id="16_b85w2"]
+[ext_resource type="Shader" uid="uid://cxlyuaexm4s6x" path="res://lvl.gdshader" id="17_m83dl"]
+[ext_resource type="Shader" uid="uid://hk78f41hk4i7" path="res://graey.gdshader" id="18_n7toa"]
 
 [sub_resource type="GDScript" id="GDScript_kfp6p"]
 script/source = "extends Sprite2D
@@ -218,45 +221,39 @@ func sc_win(s1,s2,e1,e2,ts:float,t:float,ease1,ease2):
 		var k = ((blue-ts)/t)
 		Global.ws[0] = easer(s1,e1,ease1,k)
 		Global.ws[1] = easer(s2,e2,ease2,k)
-		
-func set_windows(n):
-	for i in range(n):
-		Window.new()
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0paeb"]
-shader = ExtResource("14_1w6c6")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hd5p8"]
+shader = ExtResource("16_b85w2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2j74v"]
+shader = ExtResource("17_m83dl")
+shader_parameter/red_offset = Vector2(0, 0)
+shader_parameter/green_offset = Vector2(0, 0)
+shader_parameter/blue_offset = Vector2(0, 0)
+shader_parameter/alpha = 1.0
+shader_parameter/rand_strength = 1.0
+shader_parameter/affected = Vector4(0, 0, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dqmf8"]
-shader = ExtResource("15_n147r")
-shader_parameter/red_offset = Vector2(0.1, 0.2)
-shader_parameter/green_offset = Vector2(-0.2, -0.1)
-shader_parameter/blue_offset = Vector2(0, 0.3)
-shader_parameter/alpha = 1.4
-shader_parameter/rand_strength = 0.05
-shader_parameter/affected = Vector4(0, 0, 1, 1)
+shader = ExtResource("18_n7toa")
+shader_parameter/mono_color = Color(1, 1, 1, 1)
+shader_parameter/contrast = 1.0
 
 [node name="Node2D" type="Node2D" unique_id=982407652]
 process_physics_priority = 1
-script = ExtResource("1_ux455")
+script = ExtResource("1_ty08h")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1124847434]
 z_index = 2
 z_as_relative = false
 use_parent_material = true
-texture = ExtResource("2_rf6tv")
+texture = ExtResource("2_mxwn5")
 
 [node name="hit" type="AudioStreamPlayer" parent="Sprite2D" unique_id=949501898]
-stream = ExtResource("3_le08w")
+stream = ExtResource("3_2ngh5")
+pitch_scale = 0.7
 max_polyphony = 1000
-
-[node name="f" type="Sprite2D" parent="Sprite2D" unique_id=1589779623]
-z_index = -1
-z_as_relative = false
-use_parent_material = true
-position = Vector2(-7, 0)
-texture = ExtResource("4_ft807")
-script = ExtResource("5_ana2u")
 
 [node name="w" type="Sprite2D" parent="Sprite2D" unique_id=1497366799]
 self_modulate = Color(1, 1, 1, 0)
@@ -264,8 +261,8 @@ z_index = 3
 z_as_relative = false
 use_parent_material = true
 position = Vector2(3.9784431, 4.0258055)
-texture = ExtResource("6_wm374")
-script = ExtResource("7_l2423")
+texture = ExtResource("4_nlti7")
+script = ExtResource("5_i4h3l")
 
 [node name="c" type="Sprite2D" parent="Sprite2D" unique_id=106841652]
 visible = false
@@ -273,32 +270,45 @@ z_index = -1
 z_as_relative = false
 use_parent_material = true
 position = Vector2(-7, 0)
-texture = ExtResource("4_ft807")
+texture = ExtResource("6_86msa")
 script = SubResource("GDScript_kfp6p")
 
-[node name="v" type="Sprite2D" parent="Sprite2D" unique_id=1332195335]
-z_index = -1
-use_parent_material = true
-position = Vector2(0.07627869, 8.144165)
-rotation = -1.5707964
-texture = ExtResource("4_ft807")
-script = ExtResource("5_ana2u")
-
-[node name="n" type="Sprite2D" parent="Sprite2D" unique_id=1881305535]
-z_index = -1
-use_parent_material = true
-position = Vector2(8.067886, 0.9916096)
-rotation = 3.1415927
-texture = ExtResource("4_ft807")
-script = ExtResource("5_ana2u")
-
-[node name="j" type="Sprite2D" parent="Sprite2D" unique_id=888024516]
-z_index = -1
-use_parent_material = true
-position = Vector2(1.0678864, -6.8474445)
+[node name="n" parent="Sprite2D" unique_id=1060878523 instance=ExtResource("7_nu412")]
+modulate = Color(0.03999996, 1.031006, 1.8247963, 1)
+position = Vector2(14.908806, 0.18897438)
 rotation = 1.5707964
-texture = ExtResource("4_ft807")
-script = ExtResource("5_ana2u")
+
+[node name="j" parent="Sprite2D" unique_id=1976365332 instance=ExtResource("7_nu412")]
+modulate = Color(0.03999996, 1.031006, 1.8247963, 1)
+position = Vector2(-0.046556473, -13.912083)
+
+[node name="v" parent="Sprite2D" unique_id=351910554 instance=ExtResource("7_nu412")]
+modulate = Color(0.03999996, 1.031006, 1.8247963, 1)
+position = Vector2(0.64984083, 15.000926)
+rotation = 3.1415927
+
+[node name="f" parent="Sprite2D" unique_id=1149209699 instance=ExtResource("7_nu412")]
+modulate = Color(0.03999996, 1.031006, 1.8247963, 1)
+position = Vector2(-13.886135, 0.5805788)
+rotation = 4.712389
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D" unique_id=1128779434]
+z_index = 5
+offset_left = 161.18903
+offset_top = -163.39139
+offset_right = 166.18903
+offset_bottom = 294.6086
+rotation = 0.7853982
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Sprite2D" unique_id=1345908317]
+z_index = 5
+offset_left = -163.29356
+offset_top = -160.1623
+offset_right = -158.29356
+offset_bottom = 297.8377
+rotation = -0.7853982
+color = Color(0, 0, 0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=652629021]
 z_index = 2
@@ -308,7 +318,7 @@ ignore_rotation = false
 zoom = Vector2(4, 4)
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Camera2D" unique_id=979975164]
-modulate = Color(2.9601774, 2.9601774, 2.9601774, 0.80784315)
+modulate = Color(2.96, 2.96, 2.96, 0.8)
 z_index = -1000
 z_as_relative = false
 use_parent_material = true
@@ -317,26 +327,27 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -84.081055
-offset_top = -95.13719
-offset_right = 635.91895
-offset_bottom = 624.8628
+offset_left = -65.310196
+offset_top = -79.9043
+offset_right = 654.6898
+offset_bottom = 640.0957
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.25, 0.25)
+stream = ExtResource("8_ijfon")
 expand = true
 metadata/_edit_use_anchors_ = true
 
 [node name="score" type="RichTextLabel" parent="Camera2D" unique_id=88026154]
-z_index = 4
+z_index = 20
 z_as_relative = false
 clip_contents = false
-offset_left = -248.76596
-offset_top = -300.17297
-offset_right = 372.58487
-offset_bottom = -228.60498
+offset_left = -262.60837
+offset_top = -135.12897
+offset_right = 358.74246
+offset_bottom = -63.560974
 mouse_filter = 2
-theme = ExtResource("8_p7g2u")
+theme = ExtResource("9_dl8kq")
 theme_override_font_sizes/normal_font_size = 48
 text = "Score:0000000000000"
 scroll_active = false
@@ -345,88 +356,103 @@ metadata/_edit_use_anchors_ = true
 [node name="fb" type="Sprite2D" parent="Camera2D" unique_id=1737002230]
 position = Vector2(-50, 70)
 scale = Vector2(0.25, 0.25)
-texture = ExtResource("9_plihj")
+texture = ExtResource("10_anftk")
 region_enabled = true
 region_rect = Rect2(0, 0, 100, 100)
-script = ExtResource("10_niugw")
+script = ExtResource("11_1w5b6")
 
-[node name="bap" parent="Camera2D/fb" unique_id=122554434 instance=ExtResource("11_6ivlg")]
+[node name="bap" parent="Camera2D/fb" unique_id=122554434 instance=ExtResource("12_qhefk")]
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Pause" type="Sprite2D" parent="Camera2D" unique_id=1481546623]
+z_index = 10
 position = Vector2(56.685547, -65.47374)
 scale = Vector2(0.25, 0.25)
-texture = ExtResource("9_plihj")
+texture = ExtResource("10_anftk")
 region_enabled = true
 region_rect = Rect2(1005, 5, 90, 90)
+script = ExtResource("13_kwglc")
 
 [node name="vb" type="Sprite2D" parent="Camera2D" unique_id=1113908951]
 position = Vector2(-18, 70)
 scale = Vector2(0.25, 0.25)
-texture = ExtResource("9_plihj")
+texture = ExtResource("10_anftk")
 region_enabled = true
 region_rect = Rect2(0, 100, 100, 100)
-script = ExtResource("10_niugw")
+script = ExtResource("11_1w5b6")
 
 [node name="nb" type="Sprite2D" parent="Camera2D" unique_id=1097048034]
 position = Vector2(18, 70)
 scale = Vector2(0.25, 0.25)
-texture = ExtResource("9_plihj")
+texture = ExtResource("10_anftk")
 region_enabled = true
 region_rect = Rect2(100, 0, 100, 100)
-script = ExtResource("10_niugw")
+script = ExtResource("11_1w5b6")
 
 [node name="jb" type="Sprite2D" parent="Camera2D" unique_id=1936466383]
 position = Vector2(50, 70)
 scale = Vector2(0.25, 0.25)
-texture = ExtResource("9_plihj")
+texture = ExtResource("10_anftk")
 region_enabled = true
 region_rect = Rect2(100, 100, 100, 100)
-script = ExtResource("10_niugw")
+script = ExtResource("11_1w5b6")
 
-[node name="set" parent="Camera2D" unique_id=888047075 instance=ExtResource("12_awrrf")]
+[node name="set" parent="Camera2D" unique_id=888047075 instance=ExtResource("14_pvon0")]
 visible = false
 z_index = 4096
 use_parent_material = true
 scale = Vector2(0.25, 0.25)
 
-[node name="Node2D" parent="Camera2D" unique_id=1775486653 instance=ExtResource("13_c7ys4")]
+[node name="Node2D" parent="Camera2D" unique_id=1775486653 instance=ExtResource("15_l35rb")]
 visible = false
 z_index = 4096
 use_parent_material = true
-position = Vector2(45.506042, 15.072235)
+position = Vector2(101.00598, 54.915436)
 
 [node name="Negate" type="ColorRect" parent="Camera2D" unique_id=1856469754]
+visible = false
+z_index = 999
+material = SubResource("ShaderMaterial_hd5p8")
+offset_left = -313.28708
+offset_top = -316.1724
+offset_right = 339.71573
+offset_bottom = 375.48264
+mouse_filter = 2
+
+[node name="Glitch" type="ColorRect" parent="Camera2D" unique_id=1775864242]
+visible = false
 z_index = 999
 texture_filter = 2
 texture_repeat = 3
-material = SubResource("ShaderMaterial_0paeb")
+material = SubResource("ShaderMaterial_2j74v")
 offset_left = -313.28708
 offset_top = -344.5174
 offset_right = 406.71292
 offset_bottom = 375.4826
 mouse_filter = 2
 
-[node name="Glitch" type="ColorRect" parent="Camera2D" unique_id=1775864242]
+[node name="Graey" type="ColorRect" parent="Camera2D" unique_id=381566096]
+visible = false
 z_index = 999
 texture_filter = 2
 texture_repeat = 3
 material = SubResource("ShaderMaterial_dqmf8")
 offset_left = -313.28708
 offset_top = -344.5174
-offset_right = 406.71292
+offset_right = 421.93954
 offset_bottom = 375.4826
 mouse_filter = 2
+color = Color(1, 1, 1, 0.93333334)
 
 [connection signal="bap" from="." to="Camera2D/fb" method="_on_node_2d_bap"]
 [connection signal="bap" from="." to="Camera2D/vb" method="_on_node_2d_bap"]
 [connection signal="bap" from="." to="Camera2D/nb" method="_on_node_2d_bap"]
 [connection signal="bap" from="." to="Camera2D/jb" method="_on_node_2d_bap"]
-[connection signal="lod" from="." to="Sprite2D/f" method="_on_node_2d_lod"]
 [connection signal="lod" from="." to="Sprite2D/w" method="_on_node_2d_lod"]
 [connection signal="lod" from="." to="Sprite2D/c" method="_on_node_2d_lod"]
-[connection signal="lod" from="." to="Sprite2D/v" method="_on_node_2d_lod"]
 [connection signal="lod" from="." to="Sprite2D/n" method="_on_node_2d_lod"]
 [connection signal="lod" from="." to="Sprite2D/j" method="_on_node_2d_lod"]
+[connection signal="lod" from="." to="Sprite2D/v" method="_on_node_2d_lod"]
+[connection signal="lod" from="." to="Sprite2D/f" method="_on_node_2d_lod"]
 [connection signal="end" from="Sprite2D/c" to="Camera2D/Node2D" method="_on_c_end"]

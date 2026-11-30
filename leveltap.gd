@@ -90,36 +90,26 @@ func _process(delta: float) -> void:
 			Global.pop = float(int(Global.pop))
 			position = Vector2(-150,(-30))
 			while $ColorRect.scale[1] < 3:
-				$ColorRect.scale += Vector2(0,cos($ColorRect.scale[1]/2)/5)
+				$ColorRect.scale += Vector2(0,cos($ColorRect.scale[1]/2)/4)
 				await get_tree().create_timer(delta).timeout
 
-		if $ColorRect.scale[1] > 2.98:
-			while $ColorRect/a1.value < qa-0.01 or $ColorRect/a1.value > qa+0.01:
-				$ColorRect/a1.value += (qa-$ColorRect/a1.value)/50.0
-				await get_tree().create_timer(5*delta).timeout
-			$ColorRect/a1.value = qa
-			if $ColorRect/a1.value == qa:
-				while $ColorRect/a2.value < ra-0.01 or $ColorRect/a2.value > ra+0.01:
-					$ColorRect/a2.value += (ra-$ColorRect/a2.value)/50.0
-					await get_tree().create_timer(15*delta).timeout
-				$ColorRect/a2.value = ra
-				if $ColorRect/a2.value == ra:
-					while $ColorRect/a3.value < sa-0.01 or $ColorRect/a3.value > sa+0.01:
-						$ColorRect/a3.value += (sa-$ColorRect/a3.value)/50.0
-						await get_tree().create_timer(25*delta).timeout
-					$ColorRect/a3.value = sa
-					if $ColorRect/a3.value == sa:
-						while $ColorRect/a4.value < ta-0.01 or $ColorRect/a4.value > ta+0.01:
-							$ColorRect/a4.value += (ta-$ColorRect/a4.value)/50.0
-							await get_tree().create_timer(35*delta).timeout
-						$ColorRect/a4.value = ta
+
+		$ColorRect/a1.value = qa
+		$ColorRect/a2.value = ra
+		$ColorRect/a3.value = sa
+		$ColorRect/a4.value = ta
 				
 		if Input.is_action_just_pressed("n") and !Global.paused:
 			load_level("res://levels/"+Global.level_list[bub][3]+"/"+Global.level_list[bub][3]+str(Global.hardness)+".txt")
-			if Global.level_list[bub][12] == 0:
-				get_tree().change_scene_to_file("res://lvl.tscn")
-			else:
+			if Global.level_list[bub][12] == 4:
+				get_tree().change_scene_to_file("res://lvl_4.tscn")
+				Global.lt = ""
+			elif Global.level_list[bub][12] == 8:
 				get_tree().change_scene_to_file("res://lvl_8.tscn")
+				Global.lt = "8"
+			else:
+				get_tree().change_scene_to_file("res://lvl_4.tscn")
+				Global.lt = ""
 		if Input.is_action_just_pressed("f") and !Global.paused:
 			Global.hardness = 0
 			var s = FileAccess.open("res://levels/"+Global.level_list[bub][3]+"/score"+str(Global.hardness)+".txt",FileAccess.READ).get_as_text()
