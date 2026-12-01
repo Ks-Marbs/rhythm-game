@@ -88,9 +88,9 @@ func _process(delta: float) -> void:
 	Global.plays = $Camera2D/VideoStreamPlayer.get_stream_position()
 	$Camera2D/set.visible = Global.paused
 	beep($Camera2D/score,20,15,1)
-	beep($Camera2D/Glitch,0,0,1)
-	beep($Camera2D/Negate,0,0,1)
-	beep($Camera2D/Graey,0,0,1)
+	beep($Camera2D/Glitch,0,0,3)
+	beep($Camera2D/Negate,0,0,3)
+	beep($Camera2D/Graey,0,0,3)
 	beep($Camera2D/Node2D,85.7,85.75,1)
 	beep($Camera2D/Pause,150,20,0.75)
 	beep($Camera2D/sb,21,160,0.75)
@@ -119,9 +119,9 @@ func _process(delta: float) -> void:
 	$Sprite2D/j.modulate = Global.jc8
 	$Sprite2D/k.modulate = Global.kc8
 	$Sprite2D/l.modulate = Global.lc8
-	$Camera2D/Glitch.color.a = Global.glitch
-	$Camera2D/Negate.color.a = Global.negate
-	$Camera2D/Graey.color.a = Global.graey 
+	$Camera2D/Glitch/Glitch.color.a = Global.glitch
+	$Camera2D/Negate/Negate.color.a = Global.negate
+	$Camera2D/Graey/Graey.color.a = Global.graey 
 	$Camera2D/sb.self_modulate = Global.sc8
 	$Camera2D/db.self_modulate = Global.dc8
 	$Camera2D/fb.self_modulate = Global.fc8

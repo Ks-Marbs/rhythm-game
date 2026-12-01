@@ -12,21 +12,21 @@ var a:=0
 func _ready() -> void:
 	Global.max_score += 5
 	blo = (beat+(Global.offset/get_parent().bar_size))*speed
-	for m in range(hold_time*speed/3.0):
+	for m in range(hold_time*speed/5.0):
 		var i = ColorRect.new()
 		i.set_script(load("res://held.gd"))
 		i.size = size+Vector2(2,0)
 		i.self_modulate = Color(1.0, 1.0, 1.0, 0.9)
 		i.position = Vector2(-m-1,-m-1)
 		i.z_index = -1
-		i.b = m*3
+		i.b = m*5
 		add_child(i)
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position = Vector2(-size[0]/2,-((blo-Global.plays*(Global.bpm/60.0))*get_parent().bar_size))
 	size = Vector2(  lerpf(get_parent().start_size,get_parent().end_size,   ((blo-Global.plays*(Global.bpm/60.0))*get_parent().bar_size/get_parent().length) )   ,3)
+	position = Vector2(-size[0]/2.0,-((blo-Global.plays*(Global.bpm/60.0))*get_parent().bar_size))
 	if position[1] > 3*int(Global.speed*4)+hold_time*get_parent().bar_size+5:
 		queue_free()
 	if int(position[1]) in range(-3*int(Global.speed*4),3*int(Global.speed*4)) and not caught and not Global.paused:

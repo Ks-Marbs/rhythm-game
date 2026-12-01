@@ -15,20 +15,20 @@ func w():
 		$Camera2D/VideoStreamPlayer.set_stream_position(Global.plays)
 		$Camera2D/VideoStreamPlayer.set_paused(false)
 func _ready():
-	$Sprite2D/f.start_size = 23.0
-	$Sprite2D/f.end_size = 329.0
+	$Sprite2D/f.start_size = 25.0
+	$Sprite2D/f.end_size = 327.0
 	$Sprite2D/f.length = 150.0
 	$Sprite2D/f.bar_size = 25.0
-	$Sprite2D/v.start_size = 23.0
-	$Sprite2D/v.end_size = 329.0
+	$Sprite2D/v.start_size = 25.0
+	$Sprite2D/v.end_size = 327.0
 	$Sprite2D/v.length = 150.0
 	$Sprite2D/v.bar_size = 25.0
-	$Sprite2D/n.start_size = 23.0
-	$Sprite2D/n.end_size = 329.0
+	$Sprite2D/n.start_size = 25.0
+	$Sprite2D/n.end_size = 327.0
 	$Sprite2D/n.length = 150.0
 	$Sprite2D/n.bar_size = 25.0
-	$Sprite2D/j.start_size = 23.0
-	$Sprite2D/j.end_size = 329.0
+	$Sprite2D/j.start_size = 25.0
+	$Sprite2D/j.end_size = 327.0
 	$Sprite2D/j.length = 150.0
 	$Sprite2D/j.bar_size = 25.0
 	load_()
@@ -64,9 +64,9 @@ func _process(delta: float) -> void:
 	Global.plays = $Camera2D/VideoStreamPlayer.get_stream_position()
 	$Camera2D/set.visible = Global.paused
 	beep($Camera2D/score,20,15,1)
-	beep($Camera2D/Glitch,0,0,1)
-	beep($Camera2D/Negate,0,0,1)
-	beep($Camera2D/Graey,0,0,1)
+	beep($Camera2D/Glitch,0,0,3)
+	beep($Camera2D/Negate,0,0,3)
+	beep($Camera2D/Graey,0,0,3)
 	beep($Camera2D/Node2D,85.7,85.75,1)
 	beep($Camera2D/Pause,150,20,0.75)
 	beep($Camera2D/fb,59,160,0.75)
@@ -87,9 +87,9 @@ func _process(delta: float) -> void:
 	$Sprite2D/v.modulate = Global.vcolor
 	$Sprite2D/n.modulate = Global.ncolor
 	$Sprite2D/j.modulate = Global.jcolor
-	$Camera2D/Glitch.modulate.a = Global.glitch
-	$Camera2D/Negate.modulate.a = Global.negate
-	$Camera2D/Graey.color.a = Global.graey
+	$Camera2D/Glitch/Glitch.modulate.a = Global.glitch
+	$Camera2D/Negate/Negate.modulate.a = Global.negate
+	$Camera2D/Graey/Graey.color.a = Global.graey
 	$Camera2D/fb.self_modulate = Global.fcolor
 	$Camera2D/vb.self_modulate = Global.vcolor
 	$Camera2D/nb.self_modulate = Global.ncolor

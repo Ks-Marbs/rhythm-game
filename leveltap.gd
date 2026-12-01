@@ -108,7 +108,7 @@ func _process(delta: float) -> void:
 				get_tree().change_scene_to_file("res://lvl_8.tscn")
 				Global.lt = "8"
 			else:
-				get_tree().change_scene_to_file("res://lvl_4.tscn")
+				get_tree().change_scene_to_file("res://lvl.tscn")
 				Global.lt = ""
 		if Input.is_action_just_pressed("f") and !Global.paused:
 			Global.hardness = 0
