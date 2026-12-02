@@ -107,7 +107,7 @@ func _process(delta: float) -> void:
 	$Camera2D/VideoStreamPlayer.position = (Vector2.ONE*-360.0) / $Camera2D.zoom
 	$Camera2D/VideoStreamPlayer.volume = Global.vol/8.0
 	$Sprite2D/hit.volume_linear = Global.hvol/15.0
-	if Global.rady == 9:
+	if Global.rady == 8:
 		$Camera2D/VideoStreamPlayer.play()
 		Global.rady = 0
 	$Camera2D/score.text = ("Score: %07d") % int(Global.score*1000000/Global.max_score)

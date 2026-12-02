@@ -2,10 +2,9 @@
 
 [ext_resource type="Script" uid="uid://by8rrfqb5e43u" path="res://lvl_8.gd" id="1_dmkyr"]
 [ext_resource type="Texture2D" uid="uid://ujmhwsbgjqu3" path="res://images/p0.png" id="4_ph1jf"]
-[ext_resource type="Texture2D" uid="uid://dkaetx2v5orpg" path="res://images/s.png" id="6_7k682"]
+[ext_resource type="VideoStream" uid="uid://dbtylacc40cq4" path="res://levels/Bap.ogv" id="6_0xdu4"]
 [ext_resource type="PackedScene" uid="uid://bghvlufmi1y4j" path="res://lane.tscn" id="6_sjw0l"]
 [ext_resource type="Texture2D" uid="uid://h0ovtkm75vs" path="res://images/web2.png" id="7_em6k7"]
-[ext_resource type="Script" uid="uid://cna1fqsc3tjmw" path="res://w.gd" id="7_sjw0l"]
 [ext_resource type="Texture2D" uid="uid://diuoea6a8axbf" path="res://images/web20.png" id="9_ph1jf"]
 [ext_resource type="Theme" uid="uid://b5dxjrg5nt1f4" path="res://something.tres" id="10_uxoy3"]
 [ext_resource type="Texture2D" uid="uid://nmmymijxc78k" path="res://images/buttons.png" id="11_7f2j5"]
@@ -225,9 +224,6 @@ func sc_win(s1,s2,e1,e2,ts:float,t:float,ease1,ease2):
 		Global.ws[1] = easer(s2,e2,ease2,k)
 "
 
-[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_em6k7"]
-file = "res://web/levels/Bap.ogv"
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_em6k7"]
 shader = ExtResource("16_6pbmb")
 
@@ -259,15 +255,6 @@ texture = ExtResource("9_ph1jf")
 stream = SubResource("AudioStreamMP3_0xdu4")
 pitch_scale = 0.7
 max_polyphony = 1000
-
-[node name="w" type="Sprite2D" parent="Sprite2D" unique_id=1497366799]
-self_modulate = Color(1, 1, 1, 0)
-z_index = 3
-z_as_relative = false
-use_parent_material = true
-position = Vector2(3.9784431, 4.0258055)
-texture = ExtResource("6_7k682")
-script = ExtResource("7_sjw0l")
 
 [node name="s" parent="Sprite2D" unique_id=1060878523 instance=ExtResource("6_sjw0l")]
 modulate = Color(0.03999996, 1.031006, 1.8247963, 1)
@@ -403,7 +390,7 @@ offset_bottom = 624.8628
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.25, 0.25)
-stream = SubResource("VideoStreamTheora_em6k7")
+stream = ExtResource("6_0xdu4")
 expand = true
 metadata/_edit_use_anchors_ = true
 
