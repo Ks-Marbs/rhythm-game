@@ -49,7 +49,7 @@ void fragment() {
 		col = col*mo;
 		col.a = col.a * alpha * 0.5;
 		vec2 id = floor(SCREEN_UV * 200.0);
-		float alpha_rand = Hash21(id + floor(TIME*840.0));
+		float alpha_rand = Hash21(id + floor(TIME*10.0)+random(UV)/3.0);
 		col = col * (alpha_rand + (rand_strength * (1.0-alpha_rand)));
 		COLOR = col*1.5;
 	}

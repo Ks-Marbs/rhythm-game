@@ -2,7 +2,7 @@ extends ColorRect
 var caught:= false
 var hold_time:= 0
 var beat:= 5.0
-var sco := 0
+var sco := 0.0
 var held:= false
 var blo:=0.0
 var cot := 0
@@ -16,10 +16,11 @@ func _ready() -> void:
 		var i = ColorRect.new()
 		i.set_script(load("res://held.gd"))
 		i.size = size+Vector2(2,0)
-		i.self_modulate = Color(1.0, 1.0, 1.0, 0.9)
+		i.self_modulate = Color(1.0, 1.0, 1.0, 0.7)
 		i.position = Vector2(-m-1,-m-1)
 		i.z_index = -1
 		i.b = m*5
+		Global.max_score+=2.5
 		add_child(i)
 	pass # Replace with function body.
 
@@ -34,14 +35,14 @@ func _process(delta: float) -> void:
 			held = true
 			caught = true
 			if int(position[1]) in range(-int(Global.speed*4),int(Global.speed*4)):
-				sco = 5
+				sco = 2.5
 				self.get_parent().get_parent().get_parent().emit_signal("bap",2,self.get_parent().name)
 				a=2
 				self_modulate += Color(0.47, 0.47, 0.47, 1.0)
 				self.get_parent().get_parent().get_child(0).play()
 				self_modulate -= Color(0.47, 0.47, 0.47, 1.0)
 			else:
-				sco = 4
+				sco = 1
 				self_modulate += Color(0.23, 0.23, 0.23, 1.0)
 				if int(position[1]) < 0:
 					self.get_parent().get_parent().get_parent().emit_signal("bap",1,self.get_parent().name)

@@ -34,6 +34,7 @@ var op = 0.4
 var pop = 0.0
 var ms = ""
 var bpm := 132
+var u8 := false
 var move = false
 var ke := [70,86,78,74,80,83,68,70,86,78,74,75,76]
 var hardness:= 0
@@ -46,7 +47,8 @@ var level_list = [
 ["?","Artifyber",load("res://levels/ques/ques.jpg"),"ques",0,1,2,3,4,5,6,7,4],
 ["ε","Artifyber",load("res://levels/eps/eps.jpg"),"eps",0,1,2,3,4,5,6,7,4],
 ["FRACTURED//ANOMALY","FIREENTITY",load("res://levels/frac/frac.jpg"),"frac",0,1,2,3,4,5,6,7,4],
-["TERA-I/O","Cametek",load("res://levels/frac/frac.jpg"),"Tera",0,1,2,3,4,5,6,7,8]
+["TERA-I/O","Cametek",load("res://levels/frac/frac.jpg"),"Tera",0,1,2,3,4,5,6,7,8],
+["Unsustainable Inconsolable","Patricia Taxxon",load("res://levels/frac/frac.jpg"),"UI",0,1,2,3,4,5,6,7,8]
 ]
 #name,artist,img,file,speed,rhythm,stamina,length
 var level_notes:= []

@@ -1,6 +1,7 @@
 extends Node2D
 
 var m := 0
+var k := 4
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$f.self_modulate = Global.fcolor

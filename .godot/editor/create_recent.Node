@@ -1,3 +1,5 @@
+Sprite2D
+Panel
 BackBufferCopy
 Camera2D
 Container
@@ -11,4 +13,3 @@ SubViewport
 TextureButton
 Button
 GPUParticlesAttractorSphere3D
-Window

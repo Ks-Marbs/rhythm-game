@@ -43,16 +43,17 @@ func _ready() -> void:
 	FileAccess.open("res://levels/bop.txt",FileAccess.WRITE).store_string(str(o))
 	var i = -1
 	for lvl in Global.level_list:
-		i+=1
-		var a = load("res://leveltap.tscn")
-		var b = a.instantiate()
-		b.bub = i
-		b.bap = "[b]"+lvl[0]+"[/b]\n"+lvl[1]
-		b.qa = float(lvl[4])
-		b.ra = float(lvl[5])
-		b.sa = float(lvl[6])
-		b.ta = float(lvl[7])
-		add_child(b)
+		if Global.u8 or lvl[12] != 8:
+			i+=1
+			var a = load("res://leveltap.tscn")
+			var b = a.instantiate()
+			b.bub = i
+			b.bap = "[b]"+lvl[0]+"[/b]\n"+lvl[1]
+			b.qa = float(lvl[4])
+			b.ra = float(lvl[5])
+			b.sa = float(lvl[6])
+			b.ta = float(lvl[7])
+			add_child(b)
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

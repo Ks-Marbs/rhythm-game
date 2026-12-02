@@ -2,8 +2,19 @@
 
 [ext_resource type="Script" uid="uid://dj7ora5co14mq" path="res://set.gd" id="1_64a2g"]
 [ext_resource type="Theme" uid="uid://b5dxjrg5nt1f4" path="res://something.tres" id="1_f27m4"]
-[ext_resource type="Texture2D" uid="uid://cil3uboyw7d3m" path="res://images/buttons.png" id="3_tb532"]
+[ext_resource type="Texture2D" uid="uid://nmmymijxc78k" path="res://images/buttons.png" id="3_tb532"]
 [ext_resource type="Script" uid="uid://b0of1y1qbq6ol" path="res://q.gd" id="4_tb532"]
+[ext_resource type="Script" uid="uid://bjnkp6h50x8ty" path="res://panel_2.gd" id="5_3a866"]
+[ext_resource type="Texture2D" uid="uid://w44i38ximxr5" path="res://images/lock.png" id="6_08tdj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ky0es"]
+bg_color = Color(1, 1, 1, 0.8117647)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_detail = 20
 
 [node name="Node2D" type="Node2D" unique_id=1115070941]
 script = ExtResource("1_64a2g")
@@ -18,22 +29,13 @@ theme_override_font_sizes/normal_font_size = 64
 text = "Settings"
 
 [node name="Key" type="RichTextLabel" parent="." unique_id=1259152412]
-offset_left = 898.0
-offset_top = -429.0
-offset_right = 1105.0
-offset_bottom = -333.0
+offset_left = 914.51843
+offset_top = -412.0
+offset_right = 1121.5184
+offset_bottom = -316.0
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/normal_font_size = 64
 text = "Keys:"
-
-[node name="Key2" type="RichTextLabel" parent="." unique_id=132448776]
-offset_left = 790.0
-offset_top = -239.0
-offset_right = 1224.0
-offset_bottom = -210.0
-theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 16
-text = "*Press a key to remove, then another to use it"
 
 [node name="RichTextLabel7" type="RichTextLabel" parent="." unique_id=1372814651]
 offset_left = -204.99994
@@ -82,9 +84,9 @@ text = "Speed: x0.4"
 
 [node name="RichTextLabel6" type="RichTextLabel" parent="." unique_id=776946120]
 offset_left = -242.99994
-offset_top = 122.0
+offset_top = 139.0
 offset_right = 246.00006
-offset_bottom = 218.0
+offset_bottom = 235.0
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/normal_font_size = 64
 text = "Edit keys:"
@@ -159,9 +161,10 @@ ticks_position = 3
 
 [node name="Button" type="Button" parent="." unique_id=1424964349]
 offset_left = 110.0
-offset_top = 154.0
+offset_top = 171.0
 offset_right = 162.0
-offset_bottom = 204.0
+offset_bottom = 221.0
+mouse_default_cursor_shape = 2
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/font_size = 30
 
@@ -181,6 +184,7 @@ offset_left = -339.0
 offset_top = -405.0
 offset_right = -287.0
 offset_bottom = -355.0
+mouse_default_cursor_shape = 2
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/font_size = 30
 
@@ -197,9 +201,10 @@ text = "<<"
 
 [node name="Button2" type="Button" parent="." unique_id=1010868724]
 offset_left = 690.0
-offset_top = 154.0
+offset_top = 171.0
 offset_right = 742.0
-offset_bottom = 204.0
+offset_bottom = 221.0
+mouse_default_cursor_shape = 2
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/font_size = 30
 
@@ -214,8 +219,18 @@ theme = ExtResource("1_f27m4")
 theme_override_font_sizes/normal_font_size = 48
 text = "<<"
 
+[node name="Key3" type="RichTextLabel" parent="." unique_id=60787893]
+offset_left = 921.3983
+offset_top = -323.24
+offset_right = 1128.3983
+offset_bottom = -227.23999
+mouse_filter = 2
+theme = ExtResource("1_f27m4")
+theme_override_font_sizes/normal_font_size = 64
+text = "4 Key"
+
 [node name="f" type="Sprite2D" parent="." unique_id=1016925411]
-position = Vector2(789.5, -287.5)
+position = Vector2(806.01843, -190.5)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_tb532")
 region_enabled = true
@@ -223,7 +238,7 @@ region_rect = Rect2(0, 0, 100, 100)
 script = ExtResource("4_tb532")
 
 [node name="v" type="Sprite2D" parent="." unique_id=1836945877]
-position = Vector2(889.5, -287.5)
+position = Vector2(906.01843, -190.5)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_tb532")
 region_enabled = true
@@ -231,7 +246,7 @@ region_rect = Rect2(0, 0, 100, 100)
 script = ExtResource("4_tb532")
 
 [node name="n" type="Sprite2D" parent="." unique_id=1604614089]
-position = Vector2(989.5, -287.5)
+position = Vector2(1006.01843, -190.5)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_tb532")
 region_enabled = true
@@ -239,22 +254,142 @@ region_rect = Rect2(0, 0, 100, 100)
 script = ExtResource("4_tb532")
 
 [node name="j" type="Sprite2D" parent="." unique_id=164588683]
-position = Vector2(1089.5, -287.5)
+position = Vector2(1106.0184, -190.5)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_tb532")
 region_enabled = true
-region_rect = Rect2(0, 0, 100, 100)
+region_rect = Rect2(5800, 0, 100, 100)
 script = ExtResource("4_tb532")
 
 [node name="p" type="Sprite2D" parent="." unique_id=474875585]
-position = Vector2(1189.5, -287.5)
+position = Vector2(1206.0184, -190.5)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_tb532")
 region_enabled = true
 region_rect = Rect2(0, 0, 100, 100)
 script = ExtResource("4_tb532")
 
-[node name="SubViewport" type="SubViewport" parent="p" unique_id=89028548]
+[node name="Key2" type="RichTextLabel" parent="." unique_id=132448776]
+offset_left = 806.51843
+offset_top = -142.0
+offset_right = 1240.5184
+offset_bottom = -113.0
+mouse_filter = 2
+theme = ExtResource("1_f27m4")
+theme_override_font_sizes/normal_font_size = 16
+text = "*Press a key to remove, then another to use it"
+
+[node name="Key4" type="RichTextLabel" parent="." unique_id=49418372]
+offset_left = 923.79846
+offset_top = -66.640015
+offset_right = 1130.7985
+offset_bottom = 29.359985
+mouse_filter = 2
+theme = ExtResource("1_f27m4")
+theme_override_font_sizes/normal_font_size = 64
+text = "8 Key"
+
+[node name="s8" type="Sprite2D" parent="." unique_id=1190256709]
+position = Vector2(758.01843, 60.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_tb532")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 100)
+script = ExtResource("4_tb532")
+
+[node name="d8" type="Sprite2D" parent="." unique_id=1078020303]
+position = Vector2(829.01843, 60.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_tb532")
+region_enabled = true
+region_rect = Rect2(5800, 0, 100, 100)
+script = ExtResource("4_tb532")
+
+[node name="f8" type="Sprite2D" parent="." unique_id=177683453]
+position = Vector2(900.01843, 60.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_tb532")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 100)
+script = ExtResource("4_tb532")
+
+[node name="v8" type="Sprite2D" parent="." unique_id=2088035121]
+position = Vector2(971.01843, 60.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_tb532")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 100)
+script = ExtResource("4_tb532")
+
+[node name="n8" type="Sprite2D" parent="." unique_id=665677916]
+position = Vector2(1042.0184, 60.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_tb532")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 100)
+script = ExtResource("4_tb532")
+
+[node name="j8" type="Sprite2D" parent="." unique_id=1751392097]
+position = Vector2(1113.0184, 60.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_tb532")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 100)
+script = ExtResource("4_tb532")
+
+[node name="k8" type="Sprite2D" parent="." unique_id=590355143]
+position = Vector2(1184.0184, 60.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_tb532")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 100)
+script = ExtResource("4_tb532")
+
+[node name="l8" type="Sprite2D" parent="." unique_id=873699723]
+position = Vector2(1255.0184, 60.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_tb532")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 100)
+script = ExtResource("4_tb532")
+
+[node name="Key5" type="RichTextLabel" parent="." unique_id=1641142606]
+offset_left = 806.51843
+offset_top = 109.0
+offset_right = 1240.5184
+offset_bottom = 138.0
+mouse_filter = 2
+theme = ExtResource("1_f27m4")
+theme_override_font_sizes/normal_font_size = 16
+text = "*Press a key to remove, then another to use it"
+
+[node name="4" type="Panel" parent="." unique_id=1692121423]
+modulate = Color(1, 1, 1, 0.78431374)
+z_index = -10
+offset_left = 711.7986
+offset_top = -311.06403
+offset_right = 1301.5266
+offset_bottom = -93.400055
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ky0es")
+script = ExtResource("5_3a866")
+
+[node name="8" type="Panel" parent="." unique_id=745461769]
+modulate = Color(1, 1, 1, 0.78431374)
+z_index = -10
+offset_left = 711.7986
+offset_top = -68.064026
+offset_right = 1301.5266
+offset_bottom = 149.59995
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ky0es")
+script = ExtResource("5_3a866")
+
+[node name="Sprite2D" type="Sprite2D" parent="8" unique_id=1280372815]
+visible = false
+position = Vector2(299.3238, 107.41315)
+scale = Vector2(5, 5)
+texture = ExtResource("6_08tdj")
 
 [connection signal="toggled" from="CheckBox" to="." method="_on_check_box_toggled"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

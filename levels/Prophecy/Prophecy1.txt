@@ -1,4 +1,4 @@
- [[138,"res://levels/Prophecy/Prophecy.mp3",51,"res://levels/Prophecy/Prophecy.ogv",0,0,0,0,0,0,0,0,1,1],["c","r",0.0,1.570795,2.0,110.0,"out-sin"],["c","z",4.0,4.0,3,3,2.0,110.0,"out-sin"],
+ [[138,"res://levels/Prophecy/Prophecy.mp3",75,"res://levels/Prophecy/Prophecy.ogv",0,0,0,0,0,0,0,0,1,1],["c","r",0.0,1.570795,2.0,110.0,"out-sin"],["c","z",4.0,4.0,3,3,2.0,110.0,"out-sin"],
 ["c","p",0,0,-30,0,114,16,"out-sin"],
 ["c","p",-30,0,0,30,130,14,"out-sin"],
 ["c","p",0,30,0,-30,145,17,"out-sin"],
