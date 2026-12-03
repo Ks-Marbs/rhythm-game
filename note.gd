@@ -10,7 +10,7 @@ var speed := 1.0
 var a:=0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Global.max_score += 5
+	Global.max_score += 5.0
 	blo = (beat+(Global.offset/get_parent().bar_size))*speed
 	for m in range(hold_time*speed/5.0):
 		var i = ColorRect.new()
@@ -35,14 +35,14 @@ func _process(delta: float) -> void:
 			held = true
 			caught = true
 			if int(position[1]) in range(-int(Global.speed*4),int(Global.speed*4)):
-				sco = 2.5
+				sco = 5.0
 				self.get_parent().get_parent().get_parent().emit_signal("bap",2,self.get_parent().name)
 				a=2
 				self_modulate += Color(0.47, 0.47, 0.47, 1.0)
 				self.get_parent().get_parent().get_child(0).play()
 				self_modulate -= Color(0.47, 0.47, 0.47, 1.0)
 			else:
-				sco = 1
+				sco = 4.0
 				self_modulate += Color(0.23, 0.23, 0.23, 1.0)
 				if int(position[1]) < 0:
 					self.get_parent().get_parent().get_parent().emit_signal("bap",1,self.get_parent().name)

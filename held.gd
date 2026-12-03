@@ -13,9 +13,9 @@ func _process(delta: float) -> void:
 	size = Vector2(lerpf(get_parent().get_parent().start_size,get_parent().get_parent().end_size,   ((get_parent().blo+b/get_parent().get_parent().bar_size-Global.plays*(Global.bpm/60.0))*get_parent().get_parent().bar_size/get_parent().get_parent().length) )   ,5.0)
 	position = Vector2((-size[0]+get_parent().size[0])/2.0,-b)
 	if self.get_parent().held and\
-	position[1]+self.get_parent().position[1] > -8 and !on:
+	position[1]+self.get_parent().position[1] > 0 and !on:
 		on = true
-		Global.score += self.get_parent().sco
+		Global.score += self.get_parent().sco/2.0
 		if b % 3 == 0:
 			self.get_parent().get_parent().get_parent().get_parent().emit_signal("bap",self.get_parent().a,self.get_parent().get_parent().name)
 	if !self.get_parent().held and self.get_parent().caught and !n:
