@@ -60,6 +60,7 @@ var paused = false
 var sat:=1.0
 var len:= 0.0
 var speed := 1.0
+var speed2 := 1.0
 var of := Vector2(0,0)
 var glitch:= 0.0
 var negate:= 0.0

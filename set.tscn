@@ -39,18 +39,18 @@ text = "Keys:"
 
 [node name="RichTextLabel7" type="RichTextLabel" parent="." unique_id=1372814651]
 offset_left = -204.99994
-offset_top = -205.0
+offset_top = -223.0
 offset_right = 227.0
-offset_bottom = -109.0
+offset_bottom = -127.0
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/normal_font_size = 64
 text = "Graeyscale"
 
 [node name="RichTextLabel4" type="RichTextLabel" parent="." unique_id=886193432]
 offset_left = -230.99994
-offset_top = -82.0
+offset_top = -114.0
 offset_right = 151.0
-offset_bottom = 14.0
+offset_bottom = -18.0
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/normal_font_size = 64
 text = "Movement:"
@@ -66,51 +66,28 @@ color = Color(0.038397163, 0.038397174, 0.038397145, 0.8901961)
 [node name="CheckBox" type="CheckBox" parent="." unique_id=1218428864]
 z_index = 999
 offset_left = 126.00006
-offset_top = -66.0
+offset_top = -98.0
 offset_right = 150.00006
-offset_bottom = -42.0
+offset_bottom = -74.0
 scale = Vector2(3, 3)
 action_mode = 0
 button_mask = 7
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="." unique_id=995450820]
-offset_left = -192.99994
-offset_top = 8.0
-offset_right = 296.00006
-offset_bottom = 104.0
-theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 64
-text = "Speed: x0.4"
-
 [node name="RichTextLabel6" type="RichTextLabel" parent="." unique_id=776946120]
 offset_left = -242.99994
-offset_top = 139.0
+offset_top = 114.0
 offset_right = 246.00006
-offset_bottom = 235.0
+offset_bottom = 210.0
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/normal_font_size = 64
 text = "Edit keys:"
 
-[node name="HSlider3" type="HSlider" parent="." unique_id=804424751]
-z_index = 999
-offset_left = -224.99994
-offset_top = 99.0
-offset_right = 203.00006
-offset_bottom = 115.0
-min_value = 0.1
-max_value = 2.0
-step = 0.1
-value = 1.0
-tick_count = 20
-ticks_on_borders = true
-ticks_position = 3
-
 [node name="HSlider4" type="HSlider" parent="." unique_id=705323446]
 z_index = 999
 offset_left = -224.99994
-offset_top = -101.0
+offset_top = -119.0
 offset_right = 203.00006
-offset_bottom = -85.0
+offset_bottom = -103.0
 max_value = 1.0
 step = 0.1
 tick_count = 11
@@ -137,6 +114,27 @@ theme = ExtResource("1_f27m4")
 theme_override_font_sizes/normal_font_size = 48
 text = "Song                      Hit"
 
+[node name="RichTextLabel8" type="RichTextLabel" parent="." unique_id=461203296]
+offset_left = -116.62616
+offset_top = -50.434113
+offset_right = 165.70721
+offset_bottom = 45.565887
+mouse_filter = 2
+theme = ExtResource("1_f27m4")
+theme_override_font_sizes/normal_font_size = 64
+text = "Speed:"
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="." unique_id=1489970294]
+offset_left = -323.03525
+offset_top = 15.323517
+offset_right = 343.51352
+offset_bottom = 87.43436
+mouse_filter = 2
+theme = ExtResource("1_f27m4")
+theme_override_font_sizes/normal_font_size = 48
+text = "Music: x0.4     Notes: x0.4"
+horizontal_alignment = 1
+
 [node name="HSlider" type="HSlider" parent="." unique_id=1853469854]
 offset_left = -324.0
 offset_top = -225.22223
@@ -159,11 +157,37 @@ tick_count = 11
 ticks_on_borders = true
 ticks_position = 3
 
+[node name="HSlider3" type="HSlider" parent="." unique_id=255976533]
+offset_left = -324.0
+offset_top = 94.77777
+offset_right = -3.0
+offset_bottom = 110.77777
+min_value = 0.1
+max_value = 2.0
+step = 0.1
+value = 1.0
+tick_count = 20
+ticks_on_borders = true
+ticks_position = 3
+
+[node name="HSlider5" type="HSlider" parent="." unique_id=2093579347]
+offset_left = 22.66681
+offset_top = 94.11096
+offset_right = 343.6668
+offset_bottom = 110.11096
+min_value = 0.1
+max_value = 2.0
+step = 0.1
+value = 1.1
+tick_count = 20
+ticks_on_borders = true
+ticks_position = 3
+
 [node name="Button" type="Button" parent="." unique_id=1424964349]
 offset_left = 110.0
-offset_top = 171.0
+offset_top = 146.0
 offset_right = 162.0
-offset_bottom = 221.0
+offset_bottom = 196.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/font_size = 30

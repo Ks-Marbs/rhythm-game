@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://by8rrfqb5e43u" path="res://lvl_8.gd" id="1_dmkyr"]
 [ext_resource type="Texture2D" uid="uid://ujmhwsbgjqu3" path="res://images/p0.png" id="4_ph1jf"]
-[ext_resource type="VideoStream" uid="uid://dbtylacc40cq4" path="res://levels/Bap.ogv" id="6_0xdu4"]
+[ext_resource type="VideoStream" uid="uid://dbtylacc40cq4" path="res://web/levels/Bap.ogv" id="6_0xdu4"]
 [ext_resource type="PackedScene" uid="uid://bghvlufmi1y4j" path="res://lane.tscn" id="6_sjw0l"]
 [ext_resource type="Texture2D" uid="uid://h0ovtkm75vs" path="res://images/web2.png" id="7_em6k7"]
 [ext_resource type="Texture2D" uid="uid://diuoea6a8axbf" path="res://images/web20.png" id="9_ph1jf"]
@@ -506,6 +506,7 @@ use_parent_material = true
 position = Vector2(101.00598, 54.915436)
 
 [node name="Negate" type="BackBufferCopy" parent="Camera2D" unique_id=1503585957]
+visible = false
 z_index = 999
 material = SubResource("ShaderMaterial_em6k7")
 position = Vector2(-360, -360)
@@ -520,6 +521,7 @@ mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Glitch" type="BackBufferCopy" parent="Camera2D" unique_id=1083278074]
+visible = false
 z_index = 999
 texture_filter = 2
 texture_repeat = 3
@@ -537,6 +539,7 @@ offset_bottom = 720.0
 mouse_filter = 2
 
 [node name="Graey" type="BackBufferCopy" parent="Camera2D" unique_id=1991011796]
+visible = false
 top_level = true
 z_index = 999
 texture_filter = 2

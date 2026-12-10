@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbfbng5etu4d8" path="res://lvl_4.gd" id="1_ty08h"]
 [ext_resource type="Texture2D" uid="uid://bt256evkcbpnv" path="res://images/web0.png" id="2_mxwn5"]
-[ext_resource type="VideoStream" uid="uid://dbtylacc40cq4" path="res://levels/Bap.ogv" id="5_niheu"]
+[ext_resource type="VideoStream" uid="uid://dbtylacc40cq4" path="res://web/levels/Bap.ogv" id="5_niheu"]
 [ext_resource type="Texture2D" uid="uid://ujmhwsbgjqu3" path="res://images/p0.png" id="6_86msa"]
 [ext_resource type="PackedScene" uid="uid://bghvlufmi1y4j" path="res://lane.tscn" id="7_nu412"]
 [ext_resource type="Theme" uid="uid://b5dxjrg5nt1f4" path="res://something.tres" id="9_dl8kq"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://yrkc1wykoat2" path="res://b.gd" id="11_1w5b6"]
 [ext_resource type="PackedScene" uid="uid://wqqso1shw5fo" path="res://bap.tscn" id="12_qhefk"]
 [ext_resource type="Script" uid="uid://7h0at08yuetk" path="res://pause.gd" id="13_kwglc"]
+[ext_resource type="Shader" uid="uid://c8ksp5majouvk" path="res://pixel.gdshader" id="14_d7q7f"]
 [ext_resource type="PackedScene" uid="uid://bjkebmxfml0yf" path="res://sets.tscn" id="14_pvon0"]
 [ext_resource type="PackedScene" uid="uid://dxh36vqvlk2ma" path="res://finish.tscn" id="15_l35rb"]
 [ext_resource type="Shader" uid="uid://dbblp1s7yuuf4" path="res://negate.gdshader" id="16_b85w2"]
@@ -37,15 +38,15 @@ func easer(start,end,ease,k):
 				if k < 0.5: return lerp(start, end, (1 - sqrt(1 - pow(2 * k, 2.0))) / 2.0)
 				else: return lerp(start, end, (sqrt(1 - pow(-2 * k + 2, 2.0)) + 1) / 2.0)
 			\"in-circ\":
-				return lerp(start, end,  1 - sqrt(1 - k**2))
+				return lerp(start, end,  1 - sqrt(1 - k**2.0))
 			\"out-circ\":
-				return lerp(start, end,  1 - sqrt(1 - (k-1)**2))
+				return lerp(start, end,  1 - sqrt(1 - (k-1)**2.0))
 			\"sin\":
-				return lerp(start, end, -(cos(PI * k) - 1) / 2)
+				return lerp(start, end, -(cos(PI * k) - 1) / 2.0)
 			\"in-sin\":
-				return lerp(start, end, 1 - cos(PI * k / 2))
+				return lerp(start, end, 1 - cos(PI * k / 2.0))
 			\"out-sin\":
-				return lerp(start, end, sin(PI * k / 2))
+				return lerp(start, end, sin(PI * k / 2.0))
 			\"exp\":
 				if k < 0.5: return lerp(start, end, pow(2.0, 20.0 * k - 10.0) / 2.0)
 				else: return lerp(start, end, 1.0 - pow(2.0, -20.0 * k + 10.0) / 2.0)
@@ -226,6 +227,9 @@ func sc_win(s1,s2,e1,e2,ts:float,t:float,ease1,ease2):
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hd5p8"]
 shader = ExtResource("16_b85w2")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_niheu"]
+shader = ExtResource("14_d7q7f")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2j74v"]
 shader = ExtResource("17_m83dl")
 shader_parameter/red_offset = Vector2(3, 0)
@@ -240,7 +244,7 @@ shader = ExtResource("18_n7toa")
 shader_parameter/mono_color = Color(1, 1, 1, 0.2)
 shader_parameter/contrast = 1.0
 
-[node name="Node2D" type="Node2D" unique_id=982407652]
+[node name="Node2D3" type="Node2D" unique_id=982407652]
 process_physics_priority = 1
 script = ExtResource("1_ty08h")
 
@@ -428,8 +432,21 @@ offset_bottom = 691.655
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
+[node name="Pixel" type="BackBufferCopy" parent="Camera2D" unique_id=627315745]
+z_index = 999
+material = SubResource("ShaderMaterial_hd5p8")
+position = Vector2(-360, -360)
+copy_mode = 2
+
+[node name="Pixel" type="ColorRect" parent="Camera2D/Pixel" unique_id=752148644]
+z_index = 999
+material = SubResource("ShaderMaterial_niheu")
+offset_right = 653.0028
+offset_bottom = 691.655
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
 [node name="Glitch" type="BackBufferCopy" parent="Camera2D" unique_id=163604778]
-visible = false
 z_index = 999
 texture_filter = 2
 texture_repeat = 3

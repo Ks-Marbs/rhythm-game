@@ -11,6 +11,7 @@ func _ready() -> void:
 	$HSlider.value = Global.vol
 	$HSlider2.value = Global.hvol
 	$HSlider3.value = Global.speed
+	$HSlider5.value = Global.speed2
 	$HSlider4.value = Global.graey
 	$CheckBox.button_pressed = Global.dis
 	Global.ke = Array(str_to_var(FileAccess.open("res://keys.txt",FileAccess.READ).get_as_text()))
@@ -40,8 +41,9 @@ func _process(delta: float) -> void:
 	Global.vol=$HSlider.value
 	Global.hvol = $HSlider2.value 
 	Global.speed = $HSlider3.value
+	Global.speed2 = $HSlider5.value
 	Global.graey = $HSlider4.value
-	$RichTextLabel5.text = "Speed: x"+str(Global.speed)
+	$RichTextLabel5.text = "Speed: x"+str(Global.speed)+"     Notes: x"+str(Global.speed2)
 	if m == 1:
 		if position.x > -1000:
 			position.x += (-1050-position.x)/6

@@ -14,6 +14,13 @@ float random (vec2 uv) {
         vec2(12.9898,78.233))) * 43758.5451);
 }
 
+vec2 pixelize(vec2 uv) {
+	float mult = 5000.0 / (100.0+60.0*sin(TIME*1000.0));
+	uv.x = floor(uv.x * mult) / mult;
+	uv.y = floor(uv.y * mult) / mult;
+	return uv;
+}
+
 vec4 chroma(vec2 uv) {
 	vec4 col = texture(existing_screen_texture, uv);
 	if (abs(red_offset.x) + abs(red_offset.y) > 0.001) {
@@ -38,14 +45,14 @@ float Hash21(vec2 p) {
 
 void fragment() {
 	vec4 mo = COLOR;
-	vec2 normal_uv = SCREEN_UV;
+	vec2 normal_uv = pixelize(SCREEN_UV);
 	vec4 normal_col = texture(existing_screen_texture, SCREEN_UV);
     if (normal_uv.x < affected.x || normal_uv.y < affected.y || normal_uv.x > affected.x + affected.z || 
 	normal_uv.y > affected.y + affected.a || mo.a == 0.0){
 		COLOR = normal_col;
 	}
 	else {
-		vec4 col = chroma(SCREEN_UV);
+		vec4 col = chroma(pixelize(SCREEN_UV));
 		col = col*mo;
 		col.a = col.a * alpha * 0.5;
 		vec2 id = floor(SCREEN_UV * 200.0);
