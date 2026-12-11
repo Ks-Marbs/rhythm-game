@@ -15,7 +15,7 @@ float random (vec2 uv) {
 }
 
 vec2 pixelize(vec2 uv) {
-	float mult = 5000.0 / (100.0+60.0*sin(TIME*1000.0));
+	float mult = 5000.0 / (100.0+60.0*sin(TIME*100.0));
 	uv.x = floor(uv.x * mult) / mult;
 	uv.y = floor(uv.y * mult) / mult;
 	return uv;
@@ -56,6 +56,7 @@ void fragment() {
 		col = col*mo;
 		col.a = col.a * alpha * 0.5;
 		vec2 id = floor(SCREEN_UV * 200.0);
+		
 		float alpha_rand = Hash21(id + floor(TIME*10.0)+random(UV)/3.0);
 		col = col * (alpha_rand + (rand_strength * (1.0-alpha_rand)));
 		COLOR = col*1.5;

@@ -91,6 +91,7 @@ func _process(delta: float) -> void:
 	beep($Camera2D/Glitch,0,0,3)
 	beep($Camera2D/Negate,0,0,3)
 	beep($Camera2D/Graey,0,0,3)
+	beep($Camera2D/Pixel,0,0,3)
 	beep($Camera2D/Node2D,85.7,85.75,1)
 	beep($Camera2D/Pause,150,20,0.75)
 	beep($Camera2D/sb,21,160,0.75)
@@ -122,6 +123,7 @@ func _process(delta: float) -> void:
 	$Camera2D/Glitch/Glitch.color.a = Global.glitch
 	$Camera2D/Negate/Negate.color.a = Global.negate
 	$Camera2D/Graey/Graey.color.a = Global.graey 
+	$Camera2D/Pixel/Pixel.color.a = Global.pix/100.0
 	$Camera2D/sb.self_modulate = Global.sc8
 	$Camera2D/db.self_modulate = Global.dc8
 	$Camera2D/fb.self_modulate = Global.fc8

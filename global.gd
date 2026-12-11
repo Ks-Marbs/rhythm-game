@@ -64,6 +64,7 @@ var speed2 := 1.0
 var of := Vector2(0,0)
 var glitch:= 0.0
 var negate:= 0.0
+var pix:=1.0
 var po:= Vector2.ZERO
 var pos:= Vector2.ZERO
 var zo:= Vector2.ONE * 4

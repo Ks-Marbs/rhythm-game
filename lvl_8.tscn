@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://wqqso1shw5fo" path="res://bap.tscn" id="13_1ffjy"]
 [ext_resource type="Script" uid="uid://7h0at08yuetk" path="res://pause.gd" id="13_if70f"]
 [ext_resource type="PackedScene" uid="uid://bjkebmxfml0yf" path="res://sets.tscn" id="14_vytdt"]
+[ext_resource type="Shader" uid="uid://c8ksp5majouvk" path="res://pixel.gdshader" id="15_em6k7"]
 [ext_resource type="PackedScene" uid="uid://dxh36vqvlk2ma" path="res://finish.tscn" id="15_or2pq"]
 [ext_resource type="Shader" uid="uid://dbblp1s7yuuf4" path="res://negate.gdshader" id="16_6pbmb"]
 [ext_resource type="Script" uid="uid://c34rtagwlp6cx" path="res://b8.gd" id="16_dmkyr"]
@@ -99,6 +100,10 @@ func _physics_process(delta: float) -> void:
 					if bep > note[3]*25+(Global.offset) and\\
 					 bep < (note[3]+note[4])*25+(Global.offset) :
 						glitch(note[1],note[2],note[3],note[4],note[5])
+				\"px\":
+					if bep > note[3]*25+(Global.offset) and\\
+					 bep < (note[3]+note[4])*25+(Global.offset) :
+						pixel(note[1],note[2],note[3],note[4],note[5])
 				\"n\":
 					if bep > note[3]*25+(Global.offset) and\\
 					 bep < (note[3]+note[4])*25+(Global.offset) :
@@ -147,6 +152,17 @@ func glitch(start,end:float,ts:float,t:float,ease):
 	if (blue > ts-5) and (blue < ts+t):
 		var k = ((blue-ts)/t)
 		Global.glitch = easer(start,end,ease,k)
+
+
+func pixel(start,end:float,ts:float,t:float,ease):
+	start=float(start)
+	end=float(end)
+	var blue = Global.plays*5.0*Global.bpm/12.0
+	ts = ts*25.0+(Global.offset-4)
+	t = t*25
+	if (blue > ts-5) and (blue < ts+t):
+		var k = ((blue-ts)/t)
+		Global.pix= easer(start,end,ease,k)
 
 
 func negate(start,end:float,ts:float,t:float,ease):
@@ -223,6 +239,12 @@ func sc_win(s1,s2,e1,e2,ts:float,t:float,ease1,ease2):
 		Global.ws[0] = easer(s1,e1,ease1,k)
 		Global.ws[1] = easer(s2,e2,ease2,k)
 "
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_if70f"]
+shader = ExtResource("16_6pbmb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ph1jf"]
+shader = ExtResource("15_em6k7")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_em6k7"]
 shader = ExtResource("16_6pbmb")
@@ -505,8 +527,23 @@ z_index = 4096
 use_parent_material = true
 position = Vector2(101.00598, 54.915436)
 
+[node name="Pixel" type="BackBufferCopy" parent="Camera2D" unique_id=1223585974]
+z_index = 999
+material = SubResource("ShaderMaterial_if70f")
+position = Vector2(-720, -720)
+copy_mode = 2
+
+[node name="Pixel" type="ColorRect" parent="Camera2D/Pixel" unique_id=2092699589]
+z_index = 999
+material = SubResource("ShaderMaterial_ph1jf")
+offset_left = 30.653656
+offset_top = -30.052582
+offset_right = 683.6565
+offset_bottom = 661.6024
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
 [node name="Negate" type="BackBufferCopy" parent="Camera2D" unique_id=1503585957]
-visible = false
 z_index = 999
 material = SubResource("ShaderMaterial_em6k7")
 position = Vector2(-360, -360)
@@ -521,7 +558,6 @@ mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Glitch" type="BackBufferCopy" parent="Camera2D" unique_id=1083278074]
-visible = false
 z_index = 999
 texture_filter = 2
 texture_repeat = 3
@@ -539,7 +575,6 @@ offset_bottom = 720.0
 mouse_filter = 2
 
 [node name="Graey" type="BackBufferCopy" parent="Camera2D" unique_id=1991011796]
-visible = false
 top_level = true
 z_index = 999
 texture_filter = 2

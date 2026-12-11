@@ -66,6 +66,7 @@ func _process(delta: float) -> void:
 		Global.sc[0] = Global.level_notes[0][12]
 		Global.sc[1] = Global.level_notes[0][13]
 		Global.negate = 0
+		Global.pix = 1.0
 		Global.score = 0
 		Global.max_score = 0
 		Global.glitch = 0
@@ -85,6 +86,7 @@ func _process(delta: float) -> void:
 		Global.ro = 0.0
 		Global.rs = 0.0
 		Global.negate = 0
+		Global.pix = 1.0
 		Global.glitch = 0
 		Global.ms = FileAccess.open("res://levels/"+Global.level_list[Global.selected][3]+"/score"+str(Global.hardness)+".txt",FileAccess.READ).get_as_text()
 		get_tree().change_scene_to_file("res://menu.tscn")

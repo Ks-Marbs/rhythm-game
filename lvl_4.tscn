@@ -99,6 +99,10 @@ func _physics_process(delta: float) -> void:
 					if bep > note[3]*25+(Global.offset) and\\
 					 bep < (note[3]+note[4])*25+(Global.offset) :
 						glitch(note[1],note[2],note[3],note[4],note[5])
+				\"px\":
+					if bep > note[3]*25+(Global.offset) and\\
+					 bep < (note[3]+note[4])*25+(Global.offset) :
+						pixel(note[1],note[2],note[3],note[4],note[5])
 				\"n\":
 					if bep > note[3]*25+(Global.offset) and\\
 					 bep < (note[3]+note[4])*25+(Global.offset) :
@@ -147,6 +151,16 @@ func glitch(start,end:float,ts:float,t:float,ease):
 	if (blue > ts-5) and (blue < ts+t):
 		var k = ((blue-ts)/t)
 		Global.glitch = easer(start,end,ease,k)
+
+func pixel(start,end:float,ts:float,t:float,ease):
+	start=float(start)
+	end=float(end)
+	var blue = Global.plays*5.0*Global.bpm/12.0
+	ts = ts*25.0+(Global.offset-4)
+	t = t*25
+	if (blue > ts-5) and (blue < ts+t):
+		var k = ((blue-ts)/t)
+		Global.pix = easer(start,end,ease,k)
 
 
 func negate(start,end:float,ts:float,t:float,ease):
@@ -417,21 +431,6 @@ z_index = 4096
 use_parent_material = true
 position = Vector2(101.00598, 54.915436)
 
-[node name="Negate" type="BackBufferCopy" parent="Camera2D" unique_id=1561028250]
-visible = false
-z_index = 999
-material = SubResource("ShaderMaterial_hd5p8")
-position = Vector2(-360, -360)
-copy_mode = 2
-
-[node name="Negate" type="ColorRect" parent="Camera2D/Negate" unique_id=1075465650]
-z_index = 999
-material = SubResource("ShaderMaterial_hd5p8")
-offset_right = 653.0028
-offset_bottom = 691.655
-mouse_filter = 2
-metadata/_edit_use_anchors_ = true
-
 [node name="Pixel" type="BackBufferCopy" parent="Camera2D" unique_id=627315745]
 z_index = 999
 material = SubResource("ShaderMaterial_hd5p8")
@@ -441,8 +440,32 @@ copy_mode = 2
 [node name="Pixel" type="ColorRect" parent="Camera2D/Pixel" unique_id=752148644]
 z_index = 999
 material = SubResource("ShaderMaterial_niheu")
-offset_right = 653.0028
-offset_bottom = 691.655
+anchors_preset = -1
+anchor_right = 4.833956
+anchor_bottom = 3.8613153
+offset_left = -364.21777
+offset_top = -306.23425
+offset_right = 288.78503
+offset_bottom = 385.42078
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Negate" type="BackBufferCopy" parent="Camera2D" unique_id=1561028250]
+z_index = 999
+material = SubResource("ShaderMaterial_hd5p8")
+position = Vector2(-360, -360)
+copy_mode = 2
+
+[node name="Negate" type="ColorRect" parent="Camera2D/Negate" unique_id=1075465650]
+z_index = 999
+material = SubResource("ShaderMaterial_hd5p8")
+anchors_preset = -1
+anchor_right = 2.179781
+anchor_bottom = 2.1911945
+offset_left = -166.62195
+offset_top = -164.33954
+offset_right = 486.38086
+offset_bottom = 527.3155
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
@@ -464,7 +487,6 @@ offset_bottom = 720.0
 mouse_filter = 2
 
 [node name="Graey" type="BackBufferCopy" parent="Camera2D" unique_id=416495544]
-visible = false
 top_level = true
 z_index = 999
 texture_filter = 2
@@ -479,7 +501,12 @@ z_index = 999
 texture_filter = 2
 texture_repeat = 3
 material = SubResource("ShaderMaterial_dqmf8")
-offset_right = 735.2266
+anchors_preset = -1
+anchor_left = -0.48900002
+anchor_top = -0.39900002
+offset_left = -101.43964
+offset_top = -110.838135
+offset_right = 735.2267
 offset_bottom = 720.0
 mouse_filter = 2
 
