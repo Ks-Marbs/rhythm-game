@@ -1,6 +1,6 @@
 shader_type canvas_item;
 varying float j[1];
-uniform sampler2D existing_screen_texture: hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D existing_screen_texture: hint_screen_texture;
 vec2 pixelize(vec2 uv) {
 	float mult = 720.0/j[0]/j[0];
 	uv.x = floor(uv.x * mult) / mult;
