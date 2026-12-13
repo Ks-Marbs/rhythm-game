@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 		$ColorRect/a3.value = 0
 		$ColorRect/a4.value = 0
 		while $ColorRect.scale[1] > -0.1:
-			$ColorRect.scale += Vector2(0,-abs(cos($ColorRect.scale[1]/2)/5))
+			$ColorRect.scale += Vector2(0,-abs(cos($ColorRect.scale[1]/2)/3))
 			await get_tree().create_timer(delta).timeout
 		if Global.pop - bub > 0.1 or Global.pop - bub < -0.2:
 			position = Vector2((90)-((bub-Global.pop)*60.0),(-30)+(90.0*(bub-Global.pop)))
@@ -84,13 +84,13 @@ func _process(delta: float) -> void:
 			busy = true
 			var k = int(Global.pop)+10
 			while Global.pop < k:
-				Global.pop += (k+0.5-Global.pop)/9
+				Global.pop += (k+0.5-Global.pop)/4
 				await get_tree().create_timer(delta).timeout
 			Global.pop = k
 			Global.pop = float(int(Global.pop))
 			position = Vector2(-150,(-30))
 			while $ColorRect.scale[1] < 3:
-				$ColorRect.scale += Vector2(0,cos($ColorRect.scale[1]/2)/4)
+				$ColorRect.scale += Vector2(0,cos($ColorRect.scale[1]/2)/1.75)
 				await get_tree().create_timer(delta).timeout
 
 
@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 		$ColorRect/a3.value = sa
 		$ColorRect/a4.value = ta
 				
-		if Input.is_action_just_pressed("n") and !Global.paused:
+		if Input.is_action_just_pressed("n") and !Global.paused and $ColorRect.scale[1] > 2.9:
 			load_level("res://levels/"+Global.level_list[bub][3]+"/"+Global.level_list[bub][3]+str(Global.hardness)+".txt")
 			if Global.level_list[bub][12] == 4:
 				get_tree().change_scene_to_file("res://lvl_4.tscn")

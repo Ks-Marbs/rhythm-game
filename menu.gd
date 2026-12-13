@@ -84,7 +84,7 @@ func _process(delta: float) -> void:
 		$hit.play()
 		var k = int(Global.pop)-1.0
 		while Global.pop > k:
-			Global.pop += (k-0.1-Global.pop)/9
+			Global.pop += (k-0.1-Global.pop)/6
 			await get_tree().create_timer(delta).timeout
 		Global.pop = k
 		Global.pop = float(int(Global.pop))
@@ -94,14 +94,14 @@ func _process(delta: float) -> void:
 		$hit.play()
 		var k = int(Global.pop)+1.0
 		while Global.pop < k:
-			Global.pop += (k+0.1-Global.pop)/9
+			Global.pop += (k+0.1-Global.pop)/6
 			await get_tree().create_timer(delta).timeout
 		Global.pop = k
 		Global.pop = float(int(Global.pop))
 		busy = false
 	if Input.is_action_just_pressed("n") and !busy:
 		busy=true
-		await get_tree().create_timer(210*delta).timeout
+		await get_tree().create_timer(60*delta).timeout
 		busy=false
 	if Input.is_action_just_pressed("j") and !busy:
 		busy = true
@@ -113,7 +113,7 @@ func _process(delta: float) -> void:
 			Global.selected = -1
 			var k = int(Global.pop)-10.0
 			while Global.pop > k:
-				Global.pop += (k-0.5-Global.pop)/9
+				Global.pop += (k-0.5-Global.pop)/5
 				await get_tree().create_timer(delta).timeout
 			Global.pop = k
 			Global.pop = float(int(Global.pop))

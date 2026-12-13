@@ -123,7 +123,7 @@ func _process(delta: float) -> void:
 	$Camera2D/Glitch/Glitch.color.a = Global.glitch
 	$Camera2D/Negate/Negate.color.a = Global.negate
 	$Camera2D/Graey/Graey.color.a = Global.graey 
-	$Camera2D/Pixel/Pixel.color.a = Global.pix/100.0
+	$Camera2D/Pixel/Pixel.color.a = Global.pix/50000.0
 	$Camera2D/sb.self_modulate = Global.sc8
 	$Camera2D/db.self_modulate = Global.dc8
 	$Camera2D/fb.self_modulate = Global.fc8

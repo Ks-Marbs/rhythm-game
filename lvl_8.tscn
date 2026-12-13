@@ -240,12 +240,6 @@ func sc_win(s1,s2,e1,e2,ts:float,t:float,ease1,ease2):
 		Global.ws[1] = easer(s2,e2,ease2,k)
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_if70f"]
-shader = ExtResource("16_6pbmb")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ph1jf"]
-shader = ExtResource("15_em6k7")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_em6k7"]
 shader = ExtResource("16_6pbmb")
 
@@ -262,6 +256,9 @@ shader_parameter/affected = Vector4(0, 0, 1, 1)
 shader = ExtResource("18_ctmjg")
 shader_parameter/mono_color = Color(1, 1, 1, 0.2)
 shader_parameter/contrast = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_if70f"]
+shader = ExtResource("15_em6k7")
 
 [node name="Node2D" type="Node2D" unique_id=982407652]
 process_physics_priority = 1
@@ -527,71 +524,102 @@ z_index = 4096
 use_parent_material = true
 position = Vector2(101.00598, 54.915436)
 
-[node name="Pixel" type="BackBufferCopy" parent="Camera2D" unique_id=1223585974]
+[node name="Negate" type="BackBufferCopy" parent="Camera2D" unique_id=1479751284]
+oversampling_with_scale = 2
+visibility_layer = 2
 z_index = 999
-material = SubResource("ShaderMaterial_if70f")
-position = Vector2(-720, -720)
-copy_mode = 2
-
-[node name="Pixel" type="ColorRect" parent="Camera2D/Pixel" unique_id=2092699589]
-z_index = 999
-material = SubResource("ShaderMaterial_ph1jf")
-offset_left = 30.653656
-offset_top = -30.052582
-offset_right = 683.6565
-offset_bottom = 661.6024
-mouse_filter = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="Negate" type="BackBufferCopy" parent="Camera2D" unique_id=1503585957]
-z_index = 999
+z_as_relative = false
 material = SubResource("ShaderMaterial_em6k7")
 position = Vector2(-360, -360)
 copy_mode = 2
 
-[node name="Negate" type="ColorRect" parent="Camera2D/Negate" unique_id=325259270]
-z_index = 999
+[node name="Negate" type="ColorRect" parent="Camera2D/Negate" unique_id=1834735185]
+z_index = 4
 material = SubResource("ShaderMaterial_em6k7")
-offset_right = 653.0028
-offset_bottom = 691.655
+anchors_preset = -1
+anchor_right = 2.179781
+anchor_bottom = 2.1911945
+offset_left = -166.62195
+offset_top = -164.33954
+offset_right = 486.38086
+offset_bottom = 527.3155
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Glitch" type="BackBufferCopy" parent="Camera2D" unique_id=1083278074]
-z_index = 999
+[node name="Glitch" type="BackBufferCopy" parent="Camera2D" unique_id=173128289]
+oversampling_with_scale = 2
+visibility_layer = 4
+z_index = 1000
+z_as_relative = false
 texture_filter = 2
 texture_repeat = 3
 material = SubResource("ShaderMaterial_x2iw7")
 position = Vector2(-360, -360)
 copy_mode = 2
 
-[node name="Glitch" type="ColorRect" parent="Camera2D/Glitch" unique_id=283509379]
-z_index = 999
+[node name="Glitch" type="ColorRect" parent="Camera2D/Glitch" unique_id=442218022]
+z_index = 4
 texture_filter = 2
 texture_repeat = 3
 material = SubResource("ShaderMaterial_x2iw7")
 offset_right = 720.0
 offset_bottom = 720.0
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="Graey" type="BackBufferCopy" parent="Camera2D" unique_id=1991011796]
+[node name="Graey" type="BackBufferCopy" parent="Camera2D" unique_id=2046311865]
 top_level = true
-z_index = 999
+z_index = 1001
+z_as_relative = false
 texture_filter = 2
 texture_repeat = 3
 material = SubResource("ShaderMaterial_5esod")
 position = Vector2(-360, -360)
 copy_mode = 2
 
-[node name="Graey" type="ColorRect" parent="Camera2D/Graey" unique_id=1939354161]
+[node name="Graey" type="ColorRect" parent="Camera2D/Graey" unique_id=1178713068]
 top_level = true
-z_index = 999
+z_index = 4
 texture_filter = 2
 texture_repeat = 3
 material = SubResource("ShaderMaterial_5esod")
-offset_right = 735.2266
+anchors_preset = -1
+anchor_left = -0.48900002
+anchor_top = -0.39900002
+offset_left = -101.43964
+offset_top = -110.838135
+offset_right = 735.2267
 offset_bottom = 720.0
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Pixel" type="BackBufferCopy" parent="Camera2D" unique_id=1104877274]
+oversampling_with_scale = 2
+light_mask = 8
+visibility_layer = 8
+z_index = 1003
+z_as_relative = false
+texture_filter = 1
+texture_repeat = 3
+material = SubResource("ShaderMaterial_em6k7")
+position = Vector2(-360, -360)
+copy_mode = 2
+
+[node name="Pixel" type="ColorRect" parent="Camera2D/Pixel" unique_id=603070049]
+modulate = Color(1, 1, 1, 0.14901961)
+z_index = 4
+material = SubResource("ShaderMaterial_if70f")
+anchors_preset = -1
+anchor_left = 1.7243676
+anchor_top = 1.1033893
+anchor_right = 1.7243676
+anchor_bottom = 1.1033893
+offset_left = -364.21777
+offset_top = -306.23425
+offset_right = 288.78503
+offset_bottom = 385.42078
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [connection signal="bap" from="." to="Camera2D/sb" method="_on_node_2d_bap"]
 [connection signal="bap" from="." to="Camera2D/db" method="_on_node_2d_bap"]
