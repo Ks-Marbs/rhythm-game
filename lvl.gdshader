@@ -10,8 +10,8 @@ uniform float rand_strength = 1.0;
 uniform vec4 affected = vec4(0.0, 0.0, 1.0, 1.0);
 
 float random (vec2 uv) {
-    return fract(sin(dot(uv.xy,
-        vec2(12.9898,78.233))) * 43758.5451);
+	return fract(sin(dot(uv.xy,
+		vec2(12.9898,78.233))) * 43758.5451);
 }
 
 vec2 pixelize(vec2 uv) {
@@ -47,7 +47,7 @@ void fragment() {
 	vec4 mo = COLOR;
 	vec2 normal_uv = pixelize(SCREEN_UV);
 	vec4 normal_col = texture(existing_screen_texture, SCREEN_UV);
-    if (normal_uv.x < affected.x || normal_uv.y < affected.y || normal_uv.x > affected.x + affected.z || 
+	if (normal_uv.x < affected.x || normal_uv.y < affected.y || normal_uv.x > affected.x + affected.z || 
 	normal_uv.y > affected.y + affected.a || mo.a == 0.0){
 		COLOR = normal_col;
 	}
