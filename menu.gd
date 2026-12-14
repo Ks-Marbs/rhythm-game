@@ -101,7 +101,7 @@ func _process(delta: float) -> void:
 		busy = false
 	if Input.is_action_just_pressed("n") and !busy:
 		busy=true
-		await get_tree().create_timer(60*delta).timeout
+		await get_tree().create_timer(40*delta).timeout
 		busy=false
 	if Input.is_action_just_pressed("j") and !busy:
 		busy = true
