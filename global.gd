@@ -1,4 +1,5 @@
 extends Node
+var siz:=720.0
 var fcolor:= Color(0.76, 0.0, 0.0, 1.0)
 var vcolor:= Color(0.76, 0.532, 0.0, 1.0)
 var ncolor:= Color(0.0, 0.78, 0.234, 1.0)
@@ -36,7 +37,7 @@ var ms = ""
 var bpm := 132
 var u8 := false
 var move = false
-var ke := [70,86,78,74,80,83,68,70,86,78,74,75,76,0]
+var ke := [70,86,78,74,80,83,68,70,86,78,74,75,76,0,720]
 var hardness:= 0
 var graey := 0.0
 var level_list = [

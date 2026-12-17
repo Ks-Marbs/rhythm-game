@@ -427,7 +427,26 @@ position = Vector2(299.3238, 107.41315)
 scale = Vector2(5, 5)
 texture = ExtResource("6_08tdj")
 
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1942872534]
+offset_left = 61.951965
+offset_top = 15.487991
+offset_right = 186.95197
+offset_bottom = 93.48799
+theme = ExtResource("1_f27m4")
+theme_override_font_sizes/font_size = 50
+allow_reselect = true
+item_count = 4
+popup/item_0/text = "720"
+popup/item_0/id = 0
+popup/item_1/text = "480"
+popup/item_1/id = 1
+popup/item_2/text = "360"
+popup/item_2/id = 2
+popup/item_3/text = "576"
+popup/item_3/id = 3
+
 [connection signal="toggled" from="CheckBox" to="." method="_on_check_box_toggled"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_pressed"]
+[connection signal="item_selected" from="OptionButton" to="." method="_on_option_button_item_selected"]

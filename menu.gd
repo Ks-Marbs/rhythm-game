@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 	$v.self_modulate = Global.vcolor
 	$n.self_modulate = Global.ncolor
 	$j.self_modulate = Global.jcolor
-	get_window().size = Global.ws * 720.0
+	get_window().size = Global.ws * Global.siz
 	get_window().position=Global.wp+Vector2(DisplayServer.screen_get_size()/2 - get_window().size/2)
 	match Global.hardness:
 		0:

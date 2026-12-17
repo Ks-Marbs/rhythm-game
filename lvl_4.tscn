@@ -241,6 +241,14 @@ func sc_win(s1,s2,e1,e2,ts:float,t:float,ease1,ease2):
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hd5p8"]
 shader = ExtResource("16_b85w2")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dqmf8"]
+shader = ExtResource("18_n7toa")
+shader_parameter/mono_color = Color(1, 1, 1, 0.2)
+shader_parameter/contrast = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_niheu"]
+shader = ExtResource("14_d7q7f")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2j74v"]
 shader = ExtResource("17_m83dl")
 shader_parameter/red_offset = Vector2(3, 0)
@@ -249,14 +257,6 @@ shader_parameter/blue_offset = Vector2(-1, -4)
 shader_parameter/alpha = 0.3
 shader_parameter/rand_strength = 4.0
 shader_parameter/affected = Vector4(0, 0, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dqmf8"]
-shader = ExtResource("18_n7toa")
-shader_parameter/mono_color = Color(1, 1, 1, 0.2)
-shader_parameter/contrast = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_niheu"]
-shader = ExtResource("14_d7q7f")
 
 [node name="Node2D3" type="Node2D" unique_id=982407652]
 process_physics_priority = 1
@@ -458,27 +458,6 @@ offset_bottom = 527.3155
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Glitch" type="BackBufferCopy" parent="Camera2D" unique_id=163604778]
-oversampling_with_scale = 2
-visibility_layer = 4
-z_index = 1000
-z_as_relative = false
-texture_filter = 2
-texture_repeat = 3
-material = SubResource("ShaderMaterial_2j74v")
-position = Vector2(-360, -360)
-copy_mode = 2
-
-[node name="Glitch" type="ColorRect" parent="Camera2D/Glitch" unique_id=1864679534]
-z_index = 4
-texture_filter = 2
-texture_repeat = 3
-material = SubResource("ShaderMaterial_2j74v")
-offset_right = 720.0
-offset_bottom = 720.0
-mouse_filter = 2
-metadata/_edit_use_anchors_ = true
-
 [node name="Graey" type="BackBufferCopy" parent="Camera2D" unique_id=416495544]
 top_level = true
 z_index = 1001
@@ -530,6 +509,27 @@ offset_left = -364.21777
 offset_top = -306.23425
 offset_right = 355.78223
 offset_bottom = 413.76575
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Glitch" type="BackBufferCopy" parent="Camera2D" unique_id=163604778]
+oversampling_with_scale = 2
+visibility_layer = 4
+z_index = 1000
+z_as_relative = false
+texture_filter = 2
+texture_repeat = 3
+material = SubResource("ShaderMaterial_2j74v")
+position = Vector2(-360, -360)
+copy_mode = 2
+
+[node name="Glitch" type="ColorRect" parent="Camera2D/Glitch" unique_id=1864679534]
+z_index = 7
+texture_filter = 2
+texture_repeat = 3
+material = SubResource("ShaderMaterial_2j74v")
+offset_right = 720.0
+offset_bottom = 720.0
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 

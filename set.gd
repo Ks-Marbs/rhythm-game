@@ -4,6 +4,19 @@ var m := 0
 var k := 4
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.ke = Array(str_to_var(FileAccess.open("res://keys.txt",FileAccess.READ).get_as_text()))
+	Global.siz = Global.ke[14]
+	print(Global.siz)
+	match Global.siz:
+		720.0:
+			$OptionButton.select(0)
+		480.0:
+			$OptionButton.select(1)
+		360.0:
+			$OptionButton.select(2)
+		576.0:
+			$OptionButton.select(3)
+	print($OptionButton.get_selected_id())
 	$f.self_modulate = Global.fcolor
 	$v.self_modulate = Global.vcolor
 	$n.self_modulate = Global.ncolor
@@ -14,7 +27,6 @@ func _ready() -> void:
 	$HSlider5.value = Global.speed2
 	$HSlider4.value = Global.graey
 	$CheckBox.button_pressed = Global.dis
-	Global.ke = Array(str_to_var(FileAccess.open("res://keys.txt",FileAccess.READ).get_as_text()))
 	InputMap.action_erase_events("f")
 	InputMap.action_erase_events("v")
 	InputMap.action_erase_events("n")
@@ -70,4 +82,25 @@ func _on_button_pressed() -> void:
 
 func _on_button_3_pressed() -> void:
 	Global.paused = !Global.paused
+	pass # Replace with function body.
+
+
+func _on_option_button_item_selected(index: int) -> void:
+	match index:
+		0:
+			Global.siz = 720
+			Global.ke[14] = Global.siz
+			FileAccess.open("res://keys.txt",FileAccess.WRITE).store_string(str(Global.ke))
+		1:
+			Global.siz = 480
+			Global.ke[14] = Global.siz
+			FileAccess.open("res://keys.txt",FileAccess.WRITE).store_string(str(Global.ke))
+		2:
+			Global.siz = 360
+			Global.ke[14] = Global.siz
+			FileAccess.open("res://keys.txt",FileAccess.WRITE).store_string(str(Global.ke))
+		3:
+			Global.siz = 576
+			Global.ke[14] = Global.siz
+			FileAccess.open("res://keys.txt",FileAccess.WRITE).store_string(str(Global.ke))
 	pass # Replace with function body.
