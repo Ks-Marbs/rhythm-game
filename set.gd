@@ -31,7 +31,7 @@ func _ready() -> void:
 	var j = InputEventKey.new()
 	j.keycode = Global.ke[3]
 	InputMap.action_add_event("j", j)
-	FileAccess.open("res://levels/keys.txt",FileAccess.WRITE).store_string(str(Global.ke))
+	FileAccess.open("res://keys.txt",FileAccess.WRITE).store_string(str(Global.ke))
 
 	pass # Replace with function body.
 
@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	Global.speed = $HSlider3.value
 	Global.speed2 = $HSlider5.value
 	Global.graey = $HSlider4.value
-	$RichTextLabel5.text = "Speed: x"+str(Global.speed)+"     Notes: x"+str(Global.speed2)
+	$RichTextLabel5.text = "Speed: x"+str(Global.speed)+"       Notes: x"+str(Global.speed2)
 	if m == 1:
 		if position.x > -1000:
 			position.x += (-1050-position.x)/6

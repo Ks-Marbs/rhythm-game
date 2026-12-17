@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 		if b % 3 == 0:
 			self.get_parent().get_parent().get_parent().get_parent().emit_signal("bap",self.get_parent().a,self.get_parent().get_parent().name)
 	if !self.get_parent().held and self.get_parent().caught and !n:
-		self_modulate=Color(0.0, 0.0, 0.0, 0.4)
+		self_modulate=Color(0.0, 0.0, 0.0, 0.9)
 	if size.x < 2:
 		n = true
 	if n:

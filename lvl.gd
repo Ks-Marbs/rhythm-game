@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	$Sprite2D.modulate.a = Global.bop
 	var effect = AudioServer.get_bus_effect(AudioServer.get_bus_index("Master"), 0)
 	effect.set_pitch_scale(1/Global.speed)
-	get_window().size = Global.ws * 480.0
+	get_window().size = Global.ws * 720.0
 	get_window().position=Global.wp+Vector2(DisplayServer.screen_get_size()/2 - get_window().size/2)
 	Global.plays = $Camera2D/VideoStreamPlayer.get_stream_position()
 	$Camera2D/set.visible = Global.paused

@@ -53,6 +53,7 @@ func b():
 		"l8":
 			a = (Global.ke[12] - 33)*100
 			num = 12
+	FileAccess.open("res://keys.txt",FileAccess.WRITE).store_string(str(Global.ke))
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 

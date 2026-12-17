@@ -29,6 +29,7 @@ func _process(delta: float) -> void:
 
 
 func _on_c_end() -> void:
+		print(Global.ke)
 		if Global.speed > 0.95:
 			if int(Global.score*1000000/Global.max_score) == 0:
 				$Sprite2D/RichTextLabel.text = ("Score: %07d \n[b]OOF![/b]") % int(Global.score*1000000/Global.max_score)
@@ -56,8 +57,13 @@ func _on_c_end() -> void:
 				$Sprite2D/Sprite2D.region_rect = Rect2(0,0,100,100)
 		else: $Sprite2D/RichTextLabel.text = ("Score: %07d \n[b]Speed < 1 doesn't count in saved score[/b]") % int(Global.score*1000000/Global.max_score)
 		if int(Global.score*1000000/Global.max_score) > int(Global.ms):
+			if int(Global.score*1000000/Global.max_score) >= 600000 and 600000 > int(Global.ms) and Global.hardness == 1:
+				Global.ke[13]+=1
+				print(Global.ke)
 			if Global.speed > 0.95:
 				if Global.ms != "0000000":
 					$Sprite2D/RichTextLabel.text += "\n[b]New best![/b]"
 				Global.ms = ("%07d") % (int(Global.score*1000000/Global.max_score))
+		print(Global.ke)
+		FileAccess.open("res://keys.txt",FileAccess.WRITE).store_string(str(Global.ke))
 		visible = true

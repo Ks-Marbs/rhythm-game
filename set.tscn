@@ -21,12 +21,21 @@ script = ExtResource("1_64a2g")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=733408398]
 offset_left = -164.99994
-offset_top = -429.0
+offset_top = -445.0
 offset_right = 184.00006
-offset_bottom = -333.0
+offset_bottom = -349.0
 theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/normal_font_size = 54
 text = "Settings"
+
+[node name="RichTextLabel9" type="RichTextLabel" parent="." unique_id=1330106649]
+offset_left = -314.8125
+offset_top = 15.116928
+offset_right = 73.569824
+offset_bottom = 111.11693
+theme = ExtResource("1_f27m4")
+theme_override_font_sizes/normal_font_size = 54
+text = "Screen size:"
 
 [node name="Key" type="RichTextLabel" parent="." unique_id=1259152412]
 offset_left = 914.51843
@@ -39,20 +48,20 @@ text = "Keys:"
 
 [node name="RichTextLabel7" type="RichTextLabel" parent="." unique_id=1372814651]
 offset_left = -204.99994
-offset_top = -223.0
+offset_top = -272.0
 offset_right = 227.0
-offset_bottom = -127.0
+offset_bottom = -176.0
 theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/normal_font_size = 54
 text = "Graeyscale"
 
 [node name="RichTextLabel4" type="RichTextLabel" parent="." unique_id=886193432]
-offset_left = -230.99994
-offset_top = -114.0
-offset_right = 151.0
-offset_bottom = -18.0
+offset_left = -205.99994
+offset_top = -189.0
+offset_right = 176.0
+offset_bottom = -93.0
 theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/normal_font_size = 54
 text = "Movement:"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1657818645]
@@ -65,10 +74,10 @@ color = Color(0.038397163, 0.038397174, 0.038397145, 0.8901961)
 
 [node name="CheckBox" type="CheckBox" parent="." unique_id=1218428864]
 z_index = 999
-offset_left = 126.00006
-offset_top = -98.0
-offset_right = 150.00006
-offset_bottom = -74.0
+offset_left = 113.00007
+offset_top = -173.0
+offset_right = 137.00006
+offset_bottom = -149.0
 scale = Vector2(3, 3)
 action_mode = 0
 button_mask = 7
@@ -79,15 +88,16 @@ offset_top = 114.0
 offset_right = 246.00006
 offset_bottom = 210.0
 theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/normal_font_size = 54
 text = "Edit keys:"
+metadata/_edit_use_anchors_ = true
 
 [node name="HSlider4" type="HSlider" parent="." unique_id=705323446]
 z_index = 999
 offset_left = -224.99994
-offset_top = -119.0
+offset_top = -193.0
 offset_right = 203.00006
-offset_bottom = -103.0
+offset_bottom = -177.0
 max_value = 1.0
 step = 0.1
 tick_count = 11
@@ -96,50 +106,50 @@ ticks_position = 3
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=132182098]
 offset_left = -114.444336
-offset_top = -355.88867
+offset_top = -379.88867
 offset_right = 167.88904
-offset_bottom = -259.88867
+offset_bottom = -283.88867
 mouse_filter = 2
 theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/normal_font_size = 54
 text = "Volume:"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1650480598]
 offset_left = -238.66675
-offset_top = -295.22192
+offset_top = -335.22192
 offset_right = 353.4444
-offset_bottom = -223.11108
+offset_bottom = -263.11108
 mouse_filter = 2
 theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 48
-text = "Song                      Hit"
+theme_override_font_sizes/normal_font_size = 40
+text = "Song                            Hit"
 
 [node name="RichTextLabel8" type="RichTextLabel" parent="." unique_id=461203296]
 offset_left = -116.62616
-offset_top = -50.434113
+offset_top = -136.43411
 offset_right = 165.70721
-offset_bottom = 45.565887
+offset_bottom = -40.434113
 mouse_filter = 2
 theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/normal_font_size = 54
 text = "Speed:"
 
 [node name="RichTextLabel5" type="RichTextLabel" parent="." unique_id=1489970294]
-offset_left = -323.03525
-offset_top = 15.323517
-offset_right = 343.51352
-offset_bottom = 87.43436
+offset_left = -323.03528
+offset_top = -70.67648
+offset_right = 343.5135
+offset_bottom = 1.4343567
 mouse_filter = 2
 theme = ExtResource("1_f27m4")
-theme_override_font_sizes/normal_font_size = 48
-text = "Music: x0.4     Notes: x0.4"
+theme_override_font_sizes/normal_font_size = 40
+text = "Music: x0.4       Notes: x0.4"
 horizontal_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="." unique_id=1853469854]
 offset_left = -324.0
-offset_top = -225.22223
+offset_top = -272.22223
 offset_right = -3.0
-offset_bottom = -209.22223
+offset_bottom = -256.22223
 max_value = 10.0
 value = 6.0
 tick_count = 11
@@ -148,9 +158,9 @@ ticks_position = 3
 
 [node name="HSlider2" type="HSlider" parent="." unique_id=980019886]
 offset_left = 22.66681
-offset_top = -225.88904
+offset_top = -272.88904
 offset_right = 343.6668
-offset_bottom = -209.88904
+offset_bottom = -256.88904
 max_value = 10.0
 value = 6.0
 tick_count = 11
@@ -159,9 +169,9 @@ ticks_position = 3
 
 [node name="HSlider3" type="HSlider" parent="." unique_id=255976533]
 offset_left = -324.0
-offset_top = 94.77777
+offset_top = -14.222229
 offset_right = -3.0
-offset_bottom = 110.77777
+offset_bottom = 1.777771
 min_value = 0.1
 max_value = 2.0
 step = 0.1
@@ -172,9 +182,9 @@ ticks_position = 3
 
 [node name="HSlider5" type="HSlider" parent="." unique_id=2093579347]
 offset_left = 22.66681
-offset_top = 94.11096
+offset_top = -14.889038
 offset_right = 343.6668
-offset_bottom = 110.11096
+offset_bottom = 1.1109619
 min_value = 0.1
 max_value = 2.0
 step = 0.1
@@ -191,6 +201,7 @@ offset_bottom = 196.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/font_size = 30
+metadata/_edit_use_anchors_ = true
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="Button" unique_id=2011822063]
 layout_mode = 0
@@ -202,6 +213,7 @@ mouse_filter = 2
 theme = ExtResource("1_f27m4")
 theme_override_font_sizes/normal_font_size = 48
 text = ">>"
+metadata/_edit_use_anchors_ = true
 
 [node name="Button3" type="Button" parent="." unique_id=70924340]
 offset_left = -339.0
