@@ -41,5 +41,15 @@ func _on_node_2d_lod() -> void:
 				i.hold_time = note[2]*bar_size
 				if note.size()> 3 and Global.dis: i.speed = note[3]
 				add_child(i)
+			2:
+				var b = load("res://antinote.tscn")
+				var i = b.instantiate()
+				i.position = Vector2(0,length*2)
+				i.z_index = 1
+				i.beat = note[0]
+				i.use_parent_material = true
+				i.hold_time = note[2]*bar_size
+				if note.size()> 3 and Global.dis: i.speed = note[3]
+				add_child(i)
 	Global.rady += 1
 	pass # Replace with function body.

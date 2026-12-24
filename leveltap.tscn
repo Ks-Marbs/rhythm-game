@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://b5dxjrg5nt1f4" path="res://something.tres" id="1_8i4l8"]
 [ext_resource type="Script" uid="uid://b63gknks5jyhl" path="res://leveltap.gd" id="1_yv4ho"]
 [ext_resource type="Texture2D" uid="uid://bj46is85u7llk" path="res://levels/drnfctn/drnfctn.jpg" id="3_2wbi1"]
+[ext_resource type="Texture2D" uid="uid://cidaa7yea5kfm" path="res://images/4k.png" id="3_txo4m"]
 [ext_resource type="Texture2D" uid="uid://c8atmuodv1wqb" path="res://images/scores.png" id="4_gjuke"]
 [ext_resource type="Texture2D" uid="uid://c33mrw2uxtl4i" path="res://images/aaaaa.png" id="5_2wbi1"]
 [ext_resource type="Texture2D" uid="uid://b1shsx75uw6q" path="res://images/aaaa.png" id="6_txo4m"]
@@ -27,6 +28,13 @@ theme_override_font_sizes/bold_font_size = 24
 bbcode_enabled = true
 text = "[b]Drnfctn[/b]
 FRUMS"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=280850128]
+z_index = 15
+position = Vector2(446, 45.000004)
+scale = Vector2(0.34765616, 0.34730852)
+texture = ExtResource("3_txo4m")
+region_rect = Rect2(0, 0, 100, 100)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=803275068]
 layout_mode = 0

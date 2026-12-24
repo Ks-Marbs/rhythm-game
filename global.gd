@@ -1,5 +1,6 @@
 extends Node
 var siz:=720.0
+var cred := false
 var fcolor:= Color(0.76, 0.0, 0.0, 1.0)
 var vcolor:= Color(0.76, 0.532, 0.0, 1.0)
 var ncolor:= Color(0.0, 0.78, 0.234, 1.0)
@@ -27,8 +28,8 @@ var lco8:= Color(0.49, 0.0, 0.49, 1.0)
 var score = 0.0
 var max_score = 0.0
 var selected = -1
-var vol:=6
-var hvol:=6
+var vol:=2
+var hvol:=2
 var rady = 0
 var bop = 1.0
 var op = 0.4
@@ -48,8 +49,7 @@ var level_list = [
 ["?","Artifyber",load("res://levels/ques/ques.jpg"),"ques",0,1,2,3,4,5,6,7,4],
 ["ε","Artifyber",load("res://levels/eps/eps.jpg"),"eps",0,1,2,3,4,5,6,7,4],
 ["FRACTURED//ANOMALY","FIREENTITY",load("res://levels/frac/frac.jpg"),"frac",0,1,2,3,4,5,6,7,4],
-["TERA-I/O","Cametek",load("res://levels/frac/frac.jpg"),"Tera",0,1,2,3,4,5,6,7,8],
-["Unsustainable Inconsolable","Patricia Taxxon",load("res://levels/frac/frac.jpg"),"UI",0,1,2,3,4,5,6,7,8]
+["TERA-I/O","Cametek",load("res://levels/Tera/Tera.jpg"),"Tera",0,1,2,3,4,5,6,7,8]
 ]
 #name,artist,img,file,speed,rhythm,stamina,length
 var level_notes:= []

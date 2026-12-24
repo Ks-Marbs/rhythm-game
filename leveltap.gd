@@ -58,6 +58,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Global.cred: return
+	$Sprite2D2.texture = load("res://images/"+str(Global.level_list[bub][12])+"k.png")
+	$Sprite2D2.visible = false
 	if Global.selected == -1:
 		$ColorRect/a1.value = 0
 		$ColorRect/a2.value = 0
@@ -67,9 +70,10 @@ func _process(delta: float) -> void:
 			$ColorRect.scale += Vector2(0,-abs(cos($ColorRect.scale[1]/2)/3))
 			await get_tree().create_timer(delta).timeout
 		if Global.pop - bub > 0.1 or Global.pop - bub < -0.2:
-			position = Vector2((90)-((bub-Global.pop)*60.0),(-30)+(90.0*(bub-Global.pop)))
+			position = Vector2((90)-((bub-Global.pop)*45.0),(-30)+(90.0*(bub-Global.pop)))
 		else:
-			position = Vector2(-150-((bub-Global.pop)*60.0),(-30)+(90.0*(bub-Global.pop)))
+			$Sprite2D2.visible = true
+			position = Vector2(-130-((bub-Global.pop)*45.0),(-30)+(90.0*(bub-Global.pop)))
 			if Input.is_action_just_pressed("n") and !Global.paused:
 				get_parent().get_child(1).play()
 				Global.video = "res://levels/"+Global.level_list[bub][3]+"/"+Global.level_list[bub][3]+".ogv"
@@ -78,7 +82,8 @@ func _process(delta: float) -> void:
 				Global.selected = bub
 		busy = false
 	elif Global.selected == bub:
-		position = Vector2(-150,(-30))
+		$Sprite2D2.visible = true
+		position = Vector2(-130,(-30))
 		$ColorRect/RichTextLabel3.text = "[color=#00ffff]"+str(int($ColorRect/a1.value*10.0)/10.0)+"\n[color=#ff00ff]"+str(int($ColorRect/a2.value*10.0)/10.0)+"\n[color=#ffff00]"+str(int($ColorRect/a3.value*10.0)/10.0)+"\n[color=#000000]"+str(int($ColorRect/a4.value*10.0)/10.0)
 		if !busy:
 			busy = true
@@ -88,7 +93,7 @@ func _process(delta: float) -> void:
 				await get_tree().create_timer(delta).timeout
 			Global.pop = k
 			Global.pop = float(int(Global.pop))
-			position = Vector2(-150,(-30))
+			position = Vector2(-130,(-30))
 			while $ColorRect.scale[1] < 3:
 				$ColorRect.scale += Vector2(0,cos($ColorRect.scale[1]/2)/1.75)
 				await get_tree().create_timer(delta).timeout
@@ -159,5 +164,5 @@ func _process(delta: float) -> void:
 			sa = Global.level_list[bub][6+Global.hardness*4]
 			ta = Global.level_list[bub][7+Global.hardness*4]
 	else:
-		position = Vector2(150-((bub-Global.pop)*60.0),position[1])
+		position = Vector2(150-((bub-Global.pop)*45.0),position[1])
 	pass

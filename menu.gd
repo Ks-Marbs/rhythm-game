@@ -2,7 +2,7 @@ extends Node2D
 var busy:=false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if Global.ke[13] > 6:
+	if Global.ke[13] > 2:
 		Global.u8 = true
 	get_viewport().set_embedding_subwindows(false)
 	var j = FileAccess.open("res://levels/bap.txt",FileAccess.READ).get_as_text().replace("0,note_on,", "").strip_edges().split("\n")
@@ -42,6 +42,22 @@ func _ready() -> void:
 				o.append(["k", float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 1,float(int(float(p[3])*48.0)/48.0)*2.0])
 			"C#2":
 				o.append(["l", float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 1,float(int(float(p[3])*48.0)/48.0)*2.0])
+			"D2":
+				o.append(["s",float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 2,float(int(float(p[3])*48.0)/48.0)*2.0])
+			"E2":
+				o.append(["d",float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 2,float(int(float(p[3])*48.0)/48.0)*2.0])
+			"F2":
+				o.append(["f",float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 2,float(int(float(p[3])*48.0)/48.0)*2.0])
+			"G2":
+				o.append(["v", float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 2,float(int(float(p[3])*48.0)/48.0)*2.0])
+			"A2":
+				o.append(["n", float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 2,float(int(float(p[3])*48.0)/48.0)*2.0])
+			"B2":
+				o.append(["j", float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 2,float(int(float(p[3])*48.0)/48.0)*2.0])
+			"C3":
+				o.append(["k", float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 2,float(int(float(p[3])*48.0)/48.0)*2.0])
+			"C#3":
+				o.append(["l", float(int(float(p[4])*48.0)/48.0)*2.0+1.0, 2,float(int(float(p[3])*48.0)/48.0)*2.0])
 	FileAccess.open("res://levels/bop.txt",FileAccess.WRITE).store_string(str(o))
 	var i = -1
 	for lvl in Global.level_list:
@@ -60,6 +76,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Global.cred: return
 	var effect = AudioServer.get_bus_effect(AudioServer.get_bus_index("Master"), 0)
 	effect.set_pitch_scale(1/Global.speed)
 	$VideoStreamPlayer.speed_scale = Global.speed
