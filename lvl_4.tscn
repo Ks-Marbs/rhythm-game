@@ -440,6 +440,7 @@ use_parent_material = true
 position = Vector2(101.00598, 54.915436)
 
 [node name="Negate" type="BackBufferCopy" parent="Camera2D" unique_id=1561028250]
+visible = false
 oversampling_with_scale = 2
 visibility_layer = 2
 z_index = 999
@@ -462,6 +463,7 @@ mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Graey" type="BackBufferCopy" parent="Camera2D" unique_id=416495544]
+visible = false
 top_level = true
 z_index = 1001
 z_as_relative = false
@@ -488,6 +490,7 @@ mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Pixel" type="BackBufferCopy" parent="Camera2D" unique_id=627315745]
+visible = false
 oversampling_with_scale = 2
 light_mask = 8
 visibility_layer = 8
@@ -516,6 +519,7 @@ mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Glitch" type="BackBufferCopy" parent="Camera2D" unique_id=163604778]
+visible = false
 oversampling_with_scale = 2
 visibility_layer = 4
 z_index = 1000

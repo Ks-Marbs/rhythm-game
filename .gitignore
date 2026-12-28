@@ -15,3 +15,5 @@ project.godot
 TestScene.tscn
 TestScene.gd
 *.tmp
+*.cfg
+addons/godot_super-wakatime/.wakatime.cfg
